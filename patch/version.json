@@ -1,6 +1,6 @@
 {
- "version": 1,
+ "version": 2,
  "core": 2,
- "sha256": "10e3d33029c3fcd7e1ab36dcd31ab7f07703007b93c43aea1fd24602c8de027c",
- "note": "첫 버전"
+ "sha256": "06307aaab1474db7c75bb6145659f46bfd0ae53be52577154aa1af9d06201899",
+ "note": "공유하기를 누르면 이미지가 바로 복사돼요"
 }

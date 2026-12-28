@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <title>메이플 사냥 일지</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="app-version" content="1">
+<meta name="app-version" content="2">
 <meta name="color-scheme" content="dark">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <style>
@@ -70,7 +70,7 @@ li .m{display:flex;gap:4px 16px;flex-wrap:wrap}.gain{display:flex;align-items:ce
 <button class="go" id="rjoin" style="width:100%">참가하기</button><p class="note">방 친구에게는 닉네임과 날짜별 사냥 시간, 메소, 조각, 경험치 합계만 보여요. 언제든 나갈 수 있고, 나가면 올린 기록도 지워져요.</p></form>
 <div id="room" hidden><div class="top" style="margin-bottom:12px"><h2>우리 방 랭킹</h2><small id="rn"></small></div><div class="tabs" id="rp"></div><div class="tabs" id="rm"></div><p id="gap"></p><ol id="rl"></ol>
 <div class="row foot"><button type="button" id="rre">새로고침</button><button type="button" id="rinv">초대 주소 복사</button><button type="button" id="rout">방 나가기</button></div></div><p id="rmsg" role="status"></p></div>
-<div id="mine"><section><div class="row" id="per"></div><div class="row" id="mon" hidden><button id="mprev" aria-label="이전 달">‹</button><b id="mname" aria-live="polite"></b><button id="mnext" aria-label="다음 달">›</button></div><div class="row" id="view"><div class="seg" id="vw" role="group" aria-label="보기"></div><div class="seg" id="rt" role="group" aria-label="그래프 기준"></div></div><div id="sum" aria-live="polite"></div><div id="gr"></div><button type="button" id="share" hidden>공유하기</button></section>
+<div id="mine"><section><div class="row" id="per"></div><div class="row" id="mon" hidden><button id="mprev" aria-label="이전 달">‹</button><b id="mname" aria-live="polite"></b><button id="mnext" aria-label="다음 달">›</button></div><div class="row" id="view"><div class="seg" id="vw" role="group" aria-label="보기"></div><div class="seg" id="rt" role="group" aria-label="그래프 기준"></div></div><div id="sum" aria-live="polite"></div><div id="gr"></div><button type="button" id="share" hidden aria-live="polite">공유하기</button></section>
 <section><form id="f" novalidate autocomplete="off">
 <div class="top"><h2 id="mode">오늘 사냥</h2><input type="date" id="date" aria-label="날짜"></div>
 <div id="timer"><div><span id="tl">사냥 타이머</span><span id="pot"></span></div><div id="clock" role="timer">0:00:00</div></div>
@@ -230,8 +230,11 @@ const copy=p=>{try{return navigator.clipboard.write([new ClipboardItem({'image/p
 const told=(p)=>copy(p).then(()=>$('smsg').textContent='이미지를 복사했어요. 카톡이나 디스코드에 Ctrl+V로 붙여 넣으세요.',()=>$('smsg').textContent='자동 복사가 안 됐어요. 아래 그림을 오른쪽 클릭하거나 길게 눌러 복사해 주세요.');
 const local=location.protocol==='file:'||location.hostname==='127.0.0.1';let dl=null;
 if(local)$('ssave').hidden=false;else if(self.claude&&claude.use)claude.use('downloads').then(d=>{dl=d;$('ssave').hidden=!d});
-$('share').onclick=()=>{if(!card)return;$('smsg').textContent='이미지를 만들고 있어요.';$('simg').hidden=true;pic=null;const p=paint(card);told(p);$('sdlg').showModal();
- p.then(b=>{pic=b;const old=$('simg').src;$('simg').src=URL.createObjectURL(b);$('simg').hidden=false;if(old)URL.revokeObjectURL(old)}).catch(()=>$('smsg').textContent='이미지를 만들지 못했어요. 다시 눌러 주세요.')};
+// 누르면 창 없이 바로 복사하고 버튼 글로 알린다. 복사가 막혔을 때만 창을 연다
+const shareText=$('share').textContent;let shareT=0;const shareSay=t=>{clearTimeout(shareT);$('share').textContent=t;shareT=setTimeout(()=>$('share').textContent=shareText,2500)};
+$('share').onclick=async()=>{if(!card)return;pic=null;const p=paint(card),done=copy(p).then(()=>true,()=>false);let b;try{b=await p}catch(e){return shareSay('이미지를 만들지 못했어요. 다시 눌러 주세요')}
+ if(await done)return shareSay('이미지를 복사했어요. Ctrl+V로 붙여 넣으세요');
+ pic=b;const old=$('simg').src;$('simg').src=URL.createObjectURL(b);$('simg').hidden=false;if(old)URL.revokeObjectURL(old);$('smsg').textContent='자동 복사가 안 됐어요. 아래 그림을 오른쪽 클릭하거나 길게 눌러 복사해 주세요.';if(!$('sdlg').open)$('sdlg').showModal()};
 $('scopy').onclick=()=>{if(pic)told(Promise.resolve(pic))};
 $('ssave').onclick=async()=>{if(!pic)return;const filename='maple-hunt-'+today()+'.png';
  if(local){const a=document.createElement('a');a.href=$('simg').src;a.download=filename;a.click();$('smsg').textContent='이미지를 저장했어요. 다운로드 폴더를 확인해 주세요.';return}
