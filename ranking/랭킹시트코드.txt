@@ -1,0 +1,115 @@
+// 메이플 사냥 일지 랭킹 서버 (구글 시트 > 확장 프로그램 > Apps Script 에 전체를 붙여 넣으세요)
+// '참가자' 시트: 방에 들어온 사람. 줄을 지우면 그 사람은 방에서 나가게 됩니다.
+// '기록' 시트: 사람마다 하루 합계 한 줄.
+const MEMBER = ['닉네임', '참가일', 'id'];
+const RECORD = ['날짜', '닉네임', '메소', '조각', '경험치', '사냥분', '소재비', '올린시각', 'id'];
+const DAY = /^\d{4}-\d\d-\d\d$/;
+
+function doGet() {
+  return reply({ ok: true, message: '랭킹 서버가 켜져 있어요. 이 페이지의 주소를 앱의 초대 주소 칸에 넣으세요.' });
+}
+
+function doPost(e) {
+  try {
+    const q = JSON.parse(e.postData.contents);
+    if (!/^[0-9a-f]{32}$/.test(q.key || '')) return reply({ error: 'bad' });
+    const id = hash(q.key);
+    if (q.action === 'list') return reply(list(id, q.from));
+    const lock = LockService.getScriptLock();
+    if (!lock.tryLock(15000)) return reply({ error: 'busy' });
+    try {
+      if (q.action === 'join') return reply(join(id, q.name));
+      if (q.action === 'sync') return reply(sync(id, q.from, q.days));
+      if (q.action === 'leave') return reply(leave(id));
+      return reply({ error: 'bad' });
+    } finally {
+      SpreadsheetApp.flush();
+      lock.releaseLock();
+    }
+  } catch (err) {
+    return reply({ error: 'fail' });
+  }
+}
+
+function join(id, name) {
+  name = String(name || '').trim();
+  if (!/^[가-힣a-zA-Z0-9][가-힣a-zA-Z0-9 _]{0,11}$/.test(name)) return { error: 'name' };
+  const m = read('참가자', MEMBER);
+  if (m.some(r => r[2] !== id && r[0].toLowerCase() === name.toLowerCase())) return { error: 'taken' };
+  const mine = m.find(r => r[2] === id);
+  if (!mine && m.length >= 50) return { error: 'full' };
+  if (mine) mine[0] = name;
+  else m.push([name, Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd'), id]);
+  write('참가자', MEMBER, m);
+  return { ok: true };
+}
+
+// 보낸 사람의 from 이후 기록을 새 합계로 바꾼다. 앱에서 고치거나 지운 것도 그대로 반영된다.
+function sync(id, from, days) {
+  const who = read('참가자', MEMBER).find(r => r[2] === id);
+  if (!who) return { error: 'gone' };
+  if (!DAY.test(from) || !Array.isArray(days) || days.length > 45) return { error: 'bad' };
+  const now = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm');
+  const seen = {}, add = [];
+  for (const d of days) {
+    const n = [d.m, d.f, d.x, d.min, d.pot];
+    if (!DAY.test(d.d) || d.d < from || seen[d.d] || n.some(v => typeof v !== 'number' || !isFinite(v) || Math.abs(v) > 1e15)) return { error: 'bad' };
+    seen[d.d] = 1;
+    add.push([d.d, who[0]].concat(n, [now, id]));
+  }
+  const keep = read('기록', RECORD).filter(r => !(r[8] === id && r[0] >= from));
+  write('기록', RECORD, keep.concat(add));
+  return list(id, from);
+}
+
+function leave(id) {
+  write('기록', RECORD, read('기록', RECORD).filter(r => r[8] !== id));
+  write('참가자', MEMBER, read('참가자', MEMBER).filter(r => r[2] !== id));
+  return { ok: true };
+}
+
+function list(id, from) {
+  const m = read('참가자', MEMBER);
+  if (!m.some(r => r[2] === id)) return { error: 'gone' };
+  if (!DAY.test(from)) return { error: 'bad' };
+  const rec = read('기록', RECORD).filter(r => r[0] >= from);
+  return { ok: true, members: m.map(p => ({ name: p[0], me: p[2] === id,
+    days: rec.filter(r => r[8] === p[2]).map(r => ({ d: r[0], m: +r[2] || 0, f: +r[3] || 0, x: +r[4] || 0, min: +r[5] || 0, pot: +r[6] || 0 })) })) };
+}
+
+function sheet(name, head) {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  let s = book.getSheetByName(name);
+  if (!s) {
+    s = book.insertSheet(name);
+    s.getRange(1, 1, 1, head.length).setValues([head]);
+    s.setFrozenRows(1);
+  }
+  return s;
+}
+
+function read(name, head) {
+  const s = sheet(name, head), n = s.getLastRow() - 1;
+  if (n < 1) return [];
+  const zone = SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone(), text = head.length === 3 ? [0, 1, 2] : [0, 1, 7, 8];
+  return s.getRange(2, 1, n, head.length).getValues().filter(r => r[head.length - 1] !== '')
+    .map(r => r.map((v, i) => v instanceof Date ? Utilities.formatDate(v, zone, 'yyyy-MM-dd') : text.indexOf(i) < 0 ? v : String(v)));
+}
+
+// 새 내용을 먼저 쓰고 남은 아래 줄만 비워서, 중간에 끊겨도 기록이 통째로 사라지지 않게 한다.
+function write(name, head, rows) {
+  const s = sheet(name, head), old = s.getLastRow() - 1;
+  if (rows.length) {
+    (head.length === 3 ? [1, 2, 3] : [1, 2, 8, 9]).forEach(c => s.getRange(2, c, rows.length, 1).setNumberFormat('@'));
+    s.getRange(2, 1, rows.length, head.length).setValues(rows);
+  }
+  if (old > rows.length) s.getRange(rows.length + 2, 1, old - rows.length, head.length).clearContent();
+}
+
+function hash(key) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, key).map(b => ((b + 256) % 256).toString(16).padStart(2, '0')).join('').slice(0, 32);
+}
+
+function reply(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
