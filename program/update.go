@@ -20,12 +20,8 @@ import (
 // 이 실행 파일의 버전. 화면이 새 실행 파일을 요구하면(core) 받지 않는다.
 const core = 2
 
-// 새 버전을 찾는 두 곳. raw 는 예전 내용을 한동안 줄 수 있어서 api 를 먼저 보고,
-// api 가 막히면(IP마다 시간당 60번) raw 로 확인한다. 시험할 때는 -X 로 바꾼다.
-var (
-	api  = "https://api.github.com/repos/LeeHanJun00/maple-hunt-log/contents/patch"
-	base = "https://raw.githubusercontent.com/LeeHanJun00/maple-hunt-log/main/patch"
-)
+// 빌드할 때 -X main.base=https://raw.githubusercontent.com/<계정>/<저장소>/main/patch 로 넣는다.
+var base string
 
 var (
 	patched []byte // 받아 둔 화면. 없으면 실행 파일 안의 화면을 쓴다
@@ -134,13 +130,7 @@ func loadPatch(dir string) {
 
 func get(url string, limit int64) ([]byte, error) {
 	c := http.Client{Timeout: 30 * time.Second}
-	req, err := http.NewRequest("GET", url, nil)
-	if err != nil {
-		return nil, err
-	}
-	req.Header.Set("Accept", "application/vnd.github.raw+json, */*")
-	req.Header.Set("User-Agent", name)
-	res, err := c.Do(req)
+	res, err := c.Get(url)
 	if err != nil {
 		return nil, err
 	}
@@ -153,24 +143,18 @@ func get(url string, limit int64) ([]byte, error) {
 
 // 확인에 성공했으면 true. 새 버전이 없어도 true 다.
 func checkUpdate() bool {
-	for _, from := range []string{api, base} {
-		if from != "" && checkFrom(from) {
-			return true
-		}
+	if base == "" {
+		return false
 	}
-	return false
-}
-
-func checkFrom(from string) bool {
 	var m manifest
-	j, err := get(from+"/version.json", 16<<10)
-	if err != nil || json.Unmarshal(j, &m) != nil || m.Version == 0 {
+	j, err := get(base+"/version.json", 16<<10)
+	if err != nil || json.Unmarshal(j, &m) != nil {
 		return false
 	}
 	if m.Version <= version() || m.Version <= waiting() || m.Core > core {
 		return true
 	}
-	b, err := get(fmt.Sprintf("%s/app-%d.html", from, m.Version), 8<<20)
+	b, err := get(fmt.Sprintf("%s/app-%d.html", base, m.Version), 8<<20)
 	if err != nil || !m.ok(b) {
 		return false
 	}

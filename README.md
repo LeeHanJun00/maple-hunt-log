@@ -25,7 +25,7 @@
 
 ```
 cd program
-GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o MapleHuntLog.exe .
+GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui -X main.base=https://raw.githubusercontent.com/LeeHanJun00/maple-hunt-log/main/patch" -o MapleHuntLog.exe .
 ```
 
 기록은 각자 PC의 `%APPDATA%\MapleHuntLog` 에만 저장됩니다.
