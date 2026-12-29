@@ -2,3 +2,4 @@
 invite.txt
 *.exe
 *.zip
+__pycache__/

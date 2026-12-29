@@ -7,6 +7,7 @@
 |---|---|
 | `program/` | Windows 프로그램. `main.go` 저장과 창, `update.go` 업데이트, `app.html` 화면 |
 | `patch/` | 프로그램이 받아 가는 최신 화면과 버전 정보 |
+| `m/` | 핸드폰용 랭킹 화면(GitHub Pages). `mobile.py` 가 `app.html` 에서 뽑아 만듭니다 |
 | `ranking/` | 랭킹용 구글 시트 Apps Script 코드 |
 | `web/` | 브라우저로 여는 HTML 한 파일 버전 (자동 업데이트 없음) |
 

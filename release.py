@@ -7,6 +7,8 @@ program/app.html 의 버전을 올리고 patch/ 에 내보낸다. main 에 푸�
 """
 import argparse, hashlib, json, pathlib, re
 
+import mobile
+
 root = pathlib.Path(__file__).parent
 a = argparse.ArgumentParser()
 a.add_argument('note')
@@ -32,4 +34,5 @@ manifest.write_text(json.dumps({'version': version, 'core': a.core or old['core'
 for f in root.glob('patch/app-*.html'):  # 바로 전 버전까지만 남긴다
     if int(f.stem[4:]) < version - 1:
         f.unlink()
+mobile.build()
 print('버전', version)

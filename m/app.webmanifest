@@ -1,0 +1,22 @@
+{
+ "name": "메이플 랭킹",
+ "short_name": "메이플 랭킹",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#191614",
+ "theme_color": "#191614",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "256x256",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
