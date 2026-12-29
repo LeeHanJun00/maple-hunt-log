@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <title>메이플 사냥 일지</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="app-version" content="4">
+<meta name="app-version" content="6">
 <meta name="color-scheme" content="dark">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <style>
@@ -81,11 +81,11 @@ button.go{border:0}.seg{border:0;border-radius:14px;background:var(--bg)}.seg bu
 #ctl{margin:12px 0 0;gap:10px}#ctl button{min-height:66px;border-radius:16px;font:700 25px/1 var(--dp);background:#0a0d3a99}#ctl .go,#save.go{background:var(--gr);color:#000}form:has(#cancel:not([hidden])) #ctl .go{background:#0a0d3a99;color:#fff}#save{min-height:58px;flex:1;border-radius:16px;font:700 21px/1 var(--dp)}#cancel{min-height:58px}.out .bad{color:#fff;padding:10px 14px;border-radius:14px;background:#0a0d3ab0}#res{margin:12px 0}
 .bx .g{grid-template-columns:86px 1fr 1fr}.bx input{height:50px;border:2px solid transparent;background:var(--card);font-weight:700}.bx .g>:last-child input{background:#fff;color:var(--bg)}.bx .g>:last-child input::placeholder{color:#5b608c}.bx input::placeholder{color:#a3a9dc;font-weight:400}.bx #timerow input,.bx #timerow .u:last-child input{background:var(--card);color:var(--ink)}
 #sum{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}#sum p{grid-column:1/-1}#sum .big{margin:0;padding:16px;border-radius:22px;background:var(--field);display:flex;flex-direction:column;align-items:flex-start;gap:10px}#sum .big .i{width:52px;height:52px}#sum .big b{font:700 clamp(26px,3vw,34px)/1.15 var(--dp);color:var(--ink)}
-#lv{margin-top:14px;padding:16px 18px;border:0;border-radius:22px;background:var(--field)}#lv p b{font:700 25px/1.1 var(--dp);color:#ff8fdc}#share{background:#fff;color:var(--bg);font-weight:700}#gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}#gr .ch{margin-top:16px;padding:16px;border-radius:22px;background:var(--field)}.ch h3 b{font:700 24px/1.2 var(--dp)}
+#sum .big small{line-height:1.6}#sum .big small.n{color:var(--ink);font-weight:500}#sum .big small b{display:inline;font:500 14px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink)}#lv{margin-top:14px;padding:16px 18px;border:0;border-radius:22px;background:var(--field)}#lv p b{font:700 25px/1.1 var(--dp);color:#ff8fdc}#share{background:#fff;color:var(--bg);font-weight:700}#gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}#gr .ch{margin-top:16px;padding:16px;border-radius:22px;background:var(--field)}.ch h3 b{font:700 24px/1.2 var(--dp)}
 #streak b{font:700 28px/1 var(--dp);color:var(--ink)}#cal{gap:5px}#cal button{border-radius:12px;font-weight:700}#cal button.now{border:2px solid #fff}
 li{margin-top:10px;padding:14px 18px 10px;border:0;border-radius:20px;background:var(--field)}li .t button{background:none}.gain strong{font:700 23px/1.3 var(--dp)}.gain .pos{color:var(--ink)}.tag{padding:3px 12px;border-radius:16px;background:#c42a97;color:#fff}
 #rank{max-width:760px;margin:auto}#gap{padding:16px 20px;border-radius:20px;background:linear-gradient(100deg,#5865f2,#9a45d6);font-size:18px}#gap:empty{display:none}#gap b{color:#fff;font:700 24px/1.1 var(--dp)}
-#rl{display:grid;gap:10px;margin-top:14px}#rl li,#rl li.me{margin:0;padding:16px 18px;border:0;border-radius:20px;background:var(--field);grid-template-columns:54px 1fr}#rl li.me{background:#2a1f5c;box-shadow:inset 0 0 0 3px #ec48bd}#rl .no{align-self:center;font:700 46px/1 var(--dp)}#rl .h strong{color:var(--ink);font:700 clamp(24px,6.500vw,31px)/1.15 var(--dp)}#rl .b{height:12px;border-radius:12px;background:var(--bg)}#rl .b i{border-radius:12px;background:linear-gradient(90deg,#5865f2,#ec48bd)}
+#rl{display:grid;gap:10px;margin-top:14px}#rl li,#rl li.me{margin:0;padding:16px 18px;border:0;border-radius:20px;background:var(--field);grid-template-columns:54px 1fr}#rl li.me{background:#2a1f5c;box-shadow:inset 0 0 0 3px #ec48bd}#rl .per{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--ink)}#rl .per b{font-weight:700}#rl .no{grid-row:span 4;align-self:center;font:700 46px/1 var(--dp)}#rl .h strong{color:var(--ink);font:700 clamp(24px,6.500vw,31px)/1.15 var(--dp)}#rl .b{height:12px;border-radius:12px;background:var(--bg)}#rl .b i{border-radius:12px;background:linear-gradient(90deg,#5865f2,#ec48bd)}
 dialog{border:0;border-radius:28px;background:var(--card)}
 @media(max-width:960px){main{padding:18px 12px 48px}#mine{grid-template-columns:minmax(0,1fr);gap:12px}section,#room,#join{padding:20px 16px;border-radius:26px}.hunt{padding:18px 14px;border-radius:30px}.hunt form{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "tm" "bx" "ctl" "res";grid-template-rows:none}.hunt .bx{align-self:auto;padding:14px 12px 8px}}
 @media(max-width:620px){#sum{grid-template-columns:minmax(0,1fr);gap:8px}#sum .big{padding:12px 14px;flex-direction:row;align-items:center;gap:14px}#sum .big b{font-size:31px}li{padding:14px 14px 8px}#rl li,#rl li.me{padding:14px 12px;grid-template-columns:42px 1fr}#rl .no{font-size:36px}}
@@ -163,6 +163,7 @@ const dif=(a,b)=>a==null||b==null?null:b-a;
 const calc=r=>{const {s,e}=r,f=dif(s.f,e.f),m=dif(s.m,e.m);let x=dif(s.x,e.x);if(x!=null&&s.l!=null&&e.l!=null)x+=(e.l-s.l)*100;
  return {f,m,x,min:r.min||0,pot:pots(r.min||0)}};
 let rows=[],edit=null,dirty=false,dateTouched=false,col=null,ready=false,period='today',busy=false,shown=30,gone=null,tt;
+const POT=30; // 소재비 1번 = 30분. 1소재비 숫자는 30분 사냥한 만큼의 양이다
 const read=()=>{const v=i=>$(i).value;return {date:v('date'),s:{f:num(v('sf')),m:meso(v('sm')),l:num(v('sl')),x:num(v('sx'))},e:{f:num(v('ef')),m:meso(v('em')),l:num(v('el')),x:num(v('ex'))},min:Math.round((num(v('h'))||0)*60+(num(v('mi'))||0))}};
 const hasEnd=r=>['f','m','x'].some(k=>r.e[k]!=null);
 // 타이머: run=돌기 시작한 시각, acc=그 전까지 쌓인 ms, end=종료 누름
@@ -218,18 +219,18 @@ const add=list=>list.map(calc).reduce((a,c)=>{for(const k in a)a[k]+=c[k]||0;ret
 const plus=(n,f)=>(n>0?'+':'')+f(n);
 const extra=c=>[c.f!=null&&'조각 '+plus(c.f,cnt),c.x!=null&&'경험치 '+plus(c.x,pct)].filter(Boolean).join(' · ');
 const gains=(r,c)=>{const lv=(o,both)=>(both?'Lv.'+o.l+' ':'')+pct(o.x),both=r.s.l!=null&&r.e.l!=null&&r.s.l!==r.e.l;
- return [['m',c.m,n=>won(n,1),o=>won(o.m,1),' 메소'],['f',c.f,cnt,o=>cnt(o.f),' 조각'],['x',c.x,pct,o=>lv(o,both),' 경험치']].filter(a=>a[1]!=null).map(([k,v,f,g,n])=>`<div class="gain">${ic(k)}<span>${n}<small>${esc(g(r.s))} → ${esc(g(r.e))}</small></span><div><strong class="${v<0?'neg':v>0?'pos':''}">${plus(v,f)}</strong>${c.min?`<small>시간당 ${(k==='f'?n=>cnt(Math.round(n*10)/10):f)(v/c.min*60)}</small>`:''}</div></div>`).join('')};
+ return [['m',c.m,n=>won(n,1),o=>won(o.m,1),' 메소'],['f',c.f,cnt,o=>cnt(o.f),' 조각'],['x',c.x,pct,o=>lv(o,both),' 경험치']].filter(a=>a[1]!=null).map(([k,v,f,g,n])=>`<div class="gain">${ic(k)}<span>${n}<small>${esc(g(r.s))} → ${esc(g(r.e))}</small></span><div><strong class="${v<0?'neg':v>0?'pos':''}">${plus(v,f)}</strong>${c.min?`<small>1소재비 ${(k==='f'?n=>cnt(Math.round(n*10)/10):f)(v/c.min*POT)}</small>`:''}</div></div>`).join('')};
 const line=r=>{const c=calc(r);return dur(c.min)+' 사냥'+(c.m!=null?' → '+plus(c.m,n=>won(n,1))+' 메소':'')};
 const pers={today:'오늘',7:'7일',30:'30일',month:'월별',all:'전체'};
 let ym=today().slice(0,7);
 const mv=(q,n)=>{const [y,m]=q.split('-').map(Number),d=new Date(y,m-1+n,1,12);return iso(d).slice(0,7)};
 $('mprev').onclick=()=>{ym=mv(ym,-1);at=null;shown=30;draw()};$('mnext').onclick=()=>{ym=mv(ym,1);at=null;shown=30;draw()};
 // 그래프: 기간의 하루(오늘은 사냥 한 번, 전체는 한 달)를 막대 하나로
-let gview=false,rate=false,at=null,G=null;try{gview=localStorage['maple-view']==='g'}catch(x){}
+let gview=false,rate=0,at=null,G=null;try{gview=localStorage['maple-view']==='g'}catch(x){}
 const KS=[['m','메소',n=>won(n,1),'#cb9226'],['f','조각',n=>cnt(Math.round(n*10)/10),'#8f78f5'],['x','경험치',pct,'#2a8a45']];
-const seg=(el,o,get,set)=>{const f=()=>el.innerHTML=o.map((n,i)=>`<button type="button" aria-pressed="${!!i===get()}">${n}</button>`).join('');f();el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=[...el.children].indexOf(b);set(!!i);at=null;f();el.children[i].focus();draw()}};
+const seg=(el,o,get,set)=>{const f=()=>el.innerHTML=o.map((n,i)=>`<button type="button" aria-pressed="${i===+get()}">${n}</button>`).join('');f();el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=[...el.children].indexOf(b);set(i);at=null;f();el.children[i].focus();draw()}};
 seg($('vw'),['숫자','그래프'],()=>gview,v=>{gview=v;try{localStorage['maple-view']=v?'g':'n'}catch(x){}});
-seg($('rt'),['총량','시간당'],()=>rate,v=>rate=v);
+seg($('rt'),['총량','1소재비','1시간'],()=>rate/30,v=>rate=v*30);
 const nice=v=>{if(v<=0)return 0;const u=v>=1e4?1e4:1,p=10**Math.floor(Math.log10(v/u));return [1,2,3,4,5,6,8,10].map(q=>q*p*u).find(q=>q>=v*.9999)};
 const chart=list=>{let keys=[],kf=r=>r.date,lab=q=>+q.slice(5,7)+'/'+ +q.slice(8),un='사냥한 날';
  if(period==='today'){const o=[...list].sort((a,b)=>a.at-b.at);keys=o.map(r=>r.id);kf=r=>r.id;lab=q=>keys.indexOf(q)+1+'번째';un='한 번'}
@@ -237,14 +238,14 @@ const chart=list=>{let keys=[],kf=r=>r.date,lab=q=>+q.slice(5,7)+'/'+ +q.slice(8
  else if(period==='all'){kf=r=>r.date.slice(0,7);un='사냥한 달';const ks=list.map(kf).sort(),end=ks[ks.length-1];for(let q=ks[0];q<=end&&keys.length<1200;q=mv(q,1))keys.push(q);keys=keys.slice(-24);lab=q=>q.slice(2,4)+'.'+ +q.slice(5)}
  else for(let i=+period-1;i>=0;i--){const d=new Date();d.setHours(12);d.setDate(d.getDate()-i);keys.push(iso(d))}
  const P=KS.map(([k,n,f,c])=>{const o=new Map();for(const r of list){const v=calc(r),q=kf(r);if(v[k]==null)continue;const b=o.get(q)||{v:0,min:0};b.v+=v[k];b.min+=v.min;o.set(q,b)}
-  const val=b=>b&&(!rate||b.min)?(rate?b.v/b.min*60:b.v):null,vs=keys.map(q=>val(o.get(q))),bs=keys.map(q=>o.get(q)).filter(Boolean),T=bs.reduce((a,b)=>({v:a.v+b.v,min:a.min+b.min}),{v:0,min:0});
+  const val=b=>b&&(!rate||b.min)?(rate?b.v/b.min*rate:b.v):null,vs=keys.map(q=>val(o.get(q))),bs=keys.map(q=>o.get(q)).filter(Boolean),T=bs.reduce((a,b)=>({v:a.v+b.v,min:a.min+b.min}),{v:0,min:0});
   return {k,n,f,c,vs,tot:bs.length?val(T):null,avg:bs.length?(rate?val(T):T.v/bs.length):null,num:bs.length}});
  G={keys,lab,P,un};if(at!=null&&at>=keys.length)at=null;const step=Math.ceil(keys.length/6);
  $('gr').innerHTML=P.map((p,j)=>{const has=p.vs.filter(v=>v!=null),hi=nice(Math.max(0,...has))||(Math.min(0,...has)<0?0:1),lo=-nice(-Math.min(0,...has)),R=hi-lo,y=v=>(hi-v)/R*100,tk=[...new Set([hi,hi&&lo?0:(hi+lo)/2,0,lo])];
-  return `<div class="ch" style="--c:${p.c}"><h3>${ic(p.k)}${p.n}<b class="${p.tot<0?'neg':''}">${p.tot==null?'-':plus(p.tot,p.f)}${rate&&p.tot!=null?'<small style="display:inline"> /시간</small>':''}</b></h3><p></p>${has.length?`<div class="pl" data-j="${j}" tabindex="0" role="group" aria-label="${p.n} 그래프. 좌우 화살표로 하나씩 볼 수 있어요."><div class="ya"><i>${tk.map(v=>esc(p.f(v))).join('<br>')}</i>${tk.map(v=>`<span style="top:${y(v)}%">${v?esc(p.f(v)):0}</span>`).join('')}</div><div class="pa">${tk.map(v=>`<u class="${v?'':'z'}" style="top:${y(v)}%"></u>`).join('')}${p.num>1?`<s style="top:${y(p.avg)}%"></s>`:''}${p.vs.map(v=>`<div class="co">${v?`<i class="${v<0?'n':''}" style="top:${v<0?y(0):y(v)}%;height:${Math.abs(v)/R*100}%"></i>`:''}</div>`).join('')}</div><div class="xa">${keys.map((q,i)=>`<span>${(keys.length-1-i)%step?'':esc(lab(q))}</span>`).join('')}</div></div>`:''}</div>`}).join('');
+  return `<div class="ch" style="--c:${p.c}"><h3>${ic(p.k)}${p.n}<b class="${p.tot<0?'neg':''}">${p.tot==null?'-':plus(p.tot,p.f)}${rate&&p.tot!=null?'<small style="display:inline"> /'+(rate===POT?'1소재비':'1시간')+'</small>':''}</b></h3><p></p>${has.length?`<div class="pl" data-j="${j}" tabindex="0" role="group" aria-label="${p.n} 그래프. 좌우 화살표로 하나씩 볼 수 있어요."><div class="ya"><i>${tk.map(v=>esc(p.f(v))).join('<br>')}</i>${tk.map(v=>`<span style="top:${y(v)}%">${v?esc(p.f(v)):0}</span>`).join('')}</div><div class="pa">${tk.map(v=>`<u class="${v?'':'z'}" style="top:${y(v)}%"></u>`).join('')}${p.num>1?`<s style="top:${y(p.avg)}%"></s>`:''}${p.vs.map(v=>`<div class="co">${v?`<i class="${v<0?'n':''}" style="top:${v<0?y(0):y(v)}%;height:${Math.abs(v)/R*100}%"></i>`:''}</div>`).join('')}</div><div class="xa">${keys.map((q,i)=>`<span>${(keys.length-1-i)%step?'':esc(lab(q))}</span>`).join('')}</div></div>`:''}</div>`}).join('');
  mark()};
 // 고른 막대의 값(없으면 최고·평균)을 세 그래프에 함께 표시
-const mark=()=>{if(!G)return;[...$('gr').children].forEach((el,j)=>{const p=G.P[j],h=rate?' /시간':'',v=at==null?null:p.vs[at];let s='이 기간에는 기록이 없어요.';
+const mark=()=>{if(!G)return;[...$('gr').children].forEach((el,j)=>{const p=G.P[j],h=rate?(rate===POT?' /1소재비':' /1시간'):'',v=at==null?null:p.vs[at];let s='이 기간에는 기록이 없어요.';
  if(at!=null)s=`${esc(G.lab(G.keys[at]))} <b>${v==null?'기록 없음':esc(plus(v,p.f)+h)}</b>`;
  else if(p.num>1){const m=Math.max(...p.vs.filter(x=>x!=null));s=`최고 ${esc(G.lab(G.keys[p.vs.indexOf(m)]))} <b>${esc(plus(m,p.f))}</b> · 점선은 ${rate?'평균':G.un+' 평균'} <b>${esc(plus(p.avg,p.f))}</b>`}
  else if(p.num)s='막대를 누르면 값이 나와요.';
@@ -296,17 +297,17 @@ const ahead=()=>{const h=rows.filter(r=>r.done&&r.e.x!=null),z=h[0];if(!z)return
  return hour>0?{L,x,n:o.length,h:left/hour,left:ok?left:null}:null};
 const about=h=>h<1?'약 '+Math.max(1,Math.round(h*60))+'분':'약 '+Math.round(h).toLocaleString()+'시간';
 const drawLv=()=>{const a=ready&&ahead();$('lv').hidden=!a;if(a)$('lv').innerHTML=`<p>${ic('x')} 이 속도면 ${a.L?'Lv.'+(a.L+1):'레벨업'}까지 <b>${about(a.h)}</b></p><small>${a.L?'지금 Lv.'+a.L+' ':'지금 '}${pct(a.x)}${a.left?' · 남은 경험치 '+won(a.left,1):''} · 최근 사냥 ${a.n}번 속도 기준${a.L?'':'. 시작 레벨을 한 번 적어 두면 레벨업한 뒤에도 정확해요.'}</small>`};
-// 신기록: 시간당은 10분 넘게 사냥한 것끼리, 하루 합계는 날짜끼리 견준다. 비교할 기록이 있을 때만 알린다
+// 신기록: 효율은 10분 넘게 사냥한 것끼리, 하루 합계는 날짜끼리 견준다. 비교할 기록이 있을 때만 알린다
 const RK=[['m','메소',n=>won(n,1)],['f','조각',n=>cnt(Math.round(n*10)/10)]];
-const speed=(r,k)=>{const c=calc(r);return r.done&&c.min>=10&&c[k]>0?c[k]/c.min*60:null};
+const speed=(r,k)=>{const c=calc(r);return r.done&&c.min>=10&&c[k]>0?c[k]/c.min*POT:null};
 const byDay=list=>{const o={};for(const r of list){const c=calc(r),d=o[r.date]=o[r.date]||{m:0,f:0,x:0,min:0,pot:0,n:0};for(const k of ['m','f','x','min','pot'])d[k]+=c[k]||0;d.n++}return o};
 const beat=r=>{const old=rows.filter(q=>q.done&&q.id!==r.id),out=[],top=a=>a.length?Math.max(...a):null;
- for(const [k,n,f] of RK){const v=speed(r,k),p=top(old.map(q=>speed(q,k)).filter(q=>q!=null));if(v!=null&&p!=null&&v>p)out.push(['시간당 '+n,f(v),f(p)])}
+ for(const [k,n,f] of RK){const v=speed(r,k),p=top(old.map(q=>speed(q,k)).filter(q=>q!=null));if(v!=null&&p!=null&&v>p)out.push(['1소재비 '+n,f(v),f(p)])}
  const D=byDay(old),was=D[r.date]||{m:0,f:0,min:0},c=calc(r);for(const [k,n,f] of [...RK,['min','사냥 시간',dur]]){const p=top(Object.keys(D).filter(d=>d!==r.date).map(d=>D[d][k])),v=was[k]+(c[k]||0);if(p>0&&v>p&&was[k]<=p)out.push(['하루 '+n,f(v),f(p)])}return out};
 let bestId=null;
 const cheer=r=>{const b=beat(r);bestId=b.length?r.id:null;$('best').hidden=!b.length;$('blist').innerHTML=b.map(([n,v,p])=>`<p>${n} 최고 <b>${v}</b> <span style="color:var(--soft)">이전 ${p}</span></p>`).join('')};
 $('bclose').onclick=()=>{bestId=null;$('best').hidden=true};
-const tops=()=>{const o={};for(const [k,n] of RK){let b=null,c=0;for(const r of rows){const v=speed(r,k);if(v==null)continue;c++;if(!b||v>b[0])b=[v,r.id]}if(c>1)(o[b[1]]=o[b[1]]||[]).push('시간당 '+n+' 최고')}return o};
+const tops=()=>{const o={};for(const [k,n] of RK){let b=null,c=0;for(const r of rows){const v=speed(r,k);if(v==null)continue;c++;if(!b||v>b[0])b=[v,r.id]}if(c>1)(o[b[1]]=o[b[1]]||[]).push('1소재비 '+n+' 최고')}return o};
 // 사냥 달력과 연속 사냥
 const shift=(d,n)=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()+n);return iso(t)};
 const runs=days=>{const s=new Set(days),t=today();let now=0,max=0;for(let d=s.has(t)?t:shift(t,-1);s.has(d);d=shift(d,-1))now++;for(const d of s)if(!s.has(shift(d,-1))){let n=1;while(s.has(shift(d,n)))n++;max=Math.max(max,n)}return {now,max,today:s.has(t)}};
@@ -328,8 +329,8 @@ const draw=()=>{drawLv();drawCal();drawRecap();if(bestId&&!rows.some(r=>r.id===b
  const done=rows.filter(r=>r.done),d=new Date();d.setHours(12);d.setDate(d.getDate()-(period==='today'?0:+period-1||0));const from=period==='all'?'':iso(d);
  const list=mo?seen.filter(r=>r.done):done.filter(r=>r.date>=from&&(period==='all'||r.date<=today())),t=add(list);
  const sums=[['m','메소',t.m,n=>won(n,1)],['f','조각',t.f,n=>cnt(Math.round(n*10)/10)],['x','경험치',t.x,pct]];
- card=ready&&list.length?{t,label:mo?mt+' 결산':period==='today'?+today().slice(5,7)+'월 '+ +today().slice(8)+'일':period==='all'?'전체':'최근 '+period+'일',rows:sums.map(([k,n,v,f])=>[k,plus(v,f),n+' · 시간당 '+f(v/t.min*60),v<0]),...(mo&&list.length?monthCard(ym,list):{})}:null;$('share').hidden=!card;if(!shareT)$('share').textContent=shareText();
- $('sum').innerHTML=!ready?'':list.length?`<p>${ic('t')} <b>${dur(t.min)}</b> 사냥 &nbsp;${ic('p')} 소재비 <b>${t.pot}번</b></p>${gview?'':sums.map(([k,n,v,f])=>`<div class="big">${ic(k)}<div><b class="${v<0?'neg':''}">${plus(v,f)}</b><small>${n} · 시간당 ${f(v/t.min*60)}</small></div></div>`).join('')}`:`<p>${period==='today'?'오늘은 아직':mo?'이 달에는':'이 기간에는'} 끝낸 사냥이 없어요.</p>`;
+ card=ready&&list.length?{t,label:mo?mt+' 결산':period==='today'?+today().slice(5,7)+'월 '+ +today().slice(8)+'일':period==='all'?'전체':'최근 '+period+'일',rows:sums.map(([k,n,v,f])=>[k,plus(v,f),n+' · 1소재비 '+f(v/t.min*POT),v<0]),...(mo&&list.length?monthCard(ym,list):{})}:null;$('share').hidden=!card;if(!shareT)$('share').textContent=shareText();
+ $('sum').innerHTML=!ready?'':list.length?`<p>${ic('t')} <b>${dur(t.min)}</b> 사냥 &nbsp;${ic('p')} 소재비 <b>${t.pot}번</b></p>${gview?'':sums.map(([k,n,v,f])=>`<div class="big">${ic(k)}<div><b class="${v<0?'neg':''}">${plus(v,f)}</b><small class="n">${n}</small><small>1소재비 <b>${f(v/t.min*POT)}</b></small></div></div>`).join('')}`:`<p>${period==='today'?'오늘은 아직':mo?'이 달에는':'이 기간에는'} 끝낸 사냥이 없어요.</p>`;
  $('rt').hidden=$('gr').hidden=!(ready&&gview&&list.length);if($('gr').hidden)G=null;else chart(list);
  if(!ready)return;$('empty').hidden=!!seen.length;$('empty').textContent=mo&&rows.length?'이 달에는 기록이 없어요.':'아직 기록이 없어요. 시작 값을 적고 사냥 시작을 눌러 보세요.';
  $('tb').innerHTML=seen.slice(0,shown).map(r=>{const c=calc(r),day='일월화수목금토'[new Date(r.date+'T12:00').getDay()];
@@ -362,7 +363,7 @@ const rshow=()=>{$('join').hidden=!!room;$('room').hidden=!room;if(!room)return;
  let no=0;L.forEach((a,i)=>a.no=no=i&&a[col]===L[i-1][col]?no:i+1);const i=L.findIndex(a=>a.me),me=L[i],up=L.slice(0,Math.max(0,i)).reverse().find(a=>a[col]>me[col]),next=L.slice(i+1).find(a=>a.min),top=Math.max(1e-9,...L.map(a=>a[col]));
  $('rn').textContent=L.length+'명 참여 중';
  $('gap').innerHTML=!me||!me.min?'아직 내 기록이 없어요. 사냥을 끝내면 자동으로 올라가요.':up?`지금 <b>${me.no}위</b>, ${esc(up.name)}까지 <b>${f(up[col]-me[col])}</b> 남았어요.`:next?me[col]===next[col]?`<b>${esc(next.name)}</b>와 공동 1위예요.`:`지금 <b>1위</b>, ${esc(next.name)}보다 <b>${f(me[col]-next[col])}</b> 앞서 있어요.`:'지금 <b>1위</b>예요. 다른 친구의 기록을 기다리고 있어요.';
- $('rl').innerHTML=L.map(a=>`<li class="${a.me?'me':''}${a.min?'':' z'}" style="--c:${c}"><span class="no">${a.min?a.no:'-'}</span><div class="h"><b>${esc(a.name)}${a.me?' (나)':''}</b>${a.min?`<strong>${sg(a[col])}</strong>`:'<span>기록 없음</span>'}</div>${a.min?`<div class="b"><i style="width:${Math.max(0,a[col]/top*100)}%"></i></div><div class="d">${RM.filter((_,j)=>j!==rm).map(q=>`<span>${ic(q[0])} ${q[3](a[q[2]])}</span>`).join('')}<span>${ic('p')} ${a.pot}번</span></div>`:''}</li>`).join('')};
+ $('rl').innerHTML=L.map(a=>`<li class="${a.me?'me':''}${a.min?'':' z'}" style="--c:${c}"><span class="no">${a.min?a.no:'-'}</span><div class="h"><b>${esc(a.name)}${a.me?' (나)':''}</b>${a.min?`<strong>${sg(a[col])}</strong>`:'<span>기록 없음</span>'}</div>${a.min?`<div class="b"><i style="width:${Math.max(0,a[col]/top*100)}%"></i></div><div class="d">${RM.filter((_,j)=>j!==rm).map(q=>`<span>${ic(q[0])} ${q[3](a[q[2]])}</span>`).join('')}<span>${ic('p')} ${a.pot}번</span></div><div class="d per"><b>1소재비</b>${RM.slice(0,3).map(q=>`<span>${ic(q[0])} ${q[3](a[q[2]]/a.min*POT)}</span>`).join('')}</div>`:''}</li>`).join('')};
 $('rp').onclick=e=>{const b=e.target.closest('button');if(b){rp=b.dataset.k;rshow()}};$('rm').onclick=e=>{const b=e.target.closest('button');if(b){rm=+b.dataset.i;rshow()}};
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b===$('nav').children[1];$('rank').hidden=!r;$('mine').hidden=r;[...$('nav').children].forEach(c=>c.setAttribute('aria-pressed',c===b));if(r){rshow();sync()}};
 setInterval(()=>{if(room&&!$('rank').hidden&&!document.hidden)sync()},60000);

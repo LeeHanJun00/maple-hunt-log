@@ -18,7 +18,7 @@ def build():
         return '\n'.join(lines[i[0]:j + 1])
 
     style = re.search(r'<style>\n(.*?)</style>', app, re.S).group(1)
-    js = '\n'.join([pick('const ic='), pick('const $=i=>document.getElementById(i),esc='), pick('const pad='), pick('const won='), pick('const cnt='),
+    js = '\n'.join([pick('const ic='), pick('const $=i=>document.getElementById(i),esc='), pick('const pad='), pick('const POT='), pick('const won='), pick('const cnt='),
                     pick('const plus='), pick('const RM='), pick('const starts='), pick('const since='),
                     pick('const NET='), pick('const ask=', ' if(!o.ok'), pick('const rsay='),
                     pick('const rshow=', "$('rp').onclick=")])
