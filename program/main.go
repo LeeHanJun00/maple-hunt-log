@@ -185,7 +185,7 @@ func open(url string) {
 	for _, env := range []string{"ProgramFiles(x86)", "ProgramFiles", "LocalAppData"} {
 		for _, p := range []string{`Microsoft\Edge\Application\msedge.exe`, `Google\Chrome\Application\chrome.exe`} {
 			exe := filepath.Join(os.Getenv(env), p)
-			if _, err := os.Stat(exe); os.Getenv(env) != "" && err == nil && exec.Command(exe, "--app="+url, "--window-size=560,900").Start() == nil {
+			if _, err := os.Stat(exe); os.Getenv(env) != "" && err == nil && exec.Command(exe, "--app="+url, "--window-size=1180,940").Start() == nil {
 				return
 			}
 		}

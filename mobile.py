@@ -27,7 +27,7 @@ def build():
     shutil.copy(root / 'program/icon.png', root / 'm/icon.png')
     (root / 'm/app.webmanifest').write_text(json.dumps({
         'name': '메이플 랭킹', 'short_name': '메이플 랭킹', 'id': './', 'start_url': './', 'scope': './', 'display': 'standalone',
-        'background_color': '#191614', 'theme_color': '#191614',
+        'background_color': '#0a0d3a', 'theme_color': '#0a0d3a',
         'icons': [{'src': 'icon.png', 'sizes': '256x256', 'type': 'image/png'},
                   {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}, ensure_ascii=False, indent=1) + '\n', 'utf-8')
 
@@ -37,15 +37,15 @@ PAGE = '''<!DOCTYPE html>
 <!-- mobile.py 가 만든 파일입니다. 직접 고치지 마세요. -->
 <title>메이플 랭킹</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark"><meta name="theme-color" content="#191614">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0a0d3a">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <style>
 /*STYLE*/
 main{padding-top:max(24px,env(safe-area-inset-top))}#tip{margin-top:24px;color:var(--soft);font-size:14px}
-</style></head><body><main><h1>메이플 사냥 일지</h1>
+</style></head><body><main><header><h1>메이플 사냥 일지</h1></header>
 <div id="join" hidden><h2 style="margin-bottom:8px">PC와 연결해 주세요</h2><p>PC 프로그램의 [랭킹]에서 [핸드폰으로 보기]를 누르고, 나온 QR 코드를 핸드폰 카메라로 찍으면 순위가 열려요.</p></div>
 <div id="room" hidden><div class="top" style="margin-bottom:12px"><h2>우리 방 랭킹</h2><small id="rn"></small></div><div class="tabs" id="rp"></div><div class="tabs" id="rm"></div><p id="gap"></p><ol id="rl"></ol>
 <div class="row" style="margin-top:20px"><button type="button" id="rre" style="width:100%">새로고침</button></div>
