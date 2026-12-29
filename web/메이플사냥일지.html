@@ -37,6 +37,12 @@ li p{margin:2px 0}li .m{font-size:18px;font-weight:700}li .t{display:flex;justif
 #rl .b{height:8px;margin:8px 0;border-radius:4px;background:var(--line)}#rl .b i{display:block;height:100%;border-radius:4px;background:var(--c)}
 #rl .d{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft)}
 #rl .z{opacity:.6}#join label{display:block;margin-bottom:14px;font-weight:500}#join input{margin-top:4px}#rmsg:empty{display:none}#rank .foot{margin-top:8px}#rank .foot button{flex:auto;white-space:nowrap;padding:0 8px;font-size:15px}#pmsg:empty{display:none}#pqr{width:min(280px,100%);margin:0 auto 14px;border-radius:10px;image-rendering:pixelated}#join .note{color:var(--soft);font-size:14px}
+#best,#recap{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:20px;padding:14px 16px;border:1px solid var(--btn);border-radius:14px;background:var(--field)}#best>div>b{display:block;font-size:22px;color:var(--btn)}#best p{margin:6px 0 0}#best button,#recap button{flex:none;white-space:nowrap}#recap{align-items:center}
+#lv{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}#lv p{margin:0;font-size:18px}#lv p b{color:var(--btn)}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--btn);color:var(--btnink);font-size:13px;font-weight:700}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0}#cal span{text-align:center;font-size:13px;color:var(--soft)}#cal button{padding:0;min-height:44px;border:1px solid transparent;border-radius:8px;font-size:15px}#cal button.now{border-color:var(--ink)}#cal button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-3px}
+#cal .l0{background:var(--field);color:var(--soft)}#cal .l1,.lg .l1{background:#4a2f25;color:var(--ink)}#cal .l2,.lg .l2{background:#8a4a33;color:var(--ink)}#cal .l3,.lg .l3{background:#c96c48;color:var(--btnink)}#cal .l4,.lg .l4{background:#ff8a5e;color:var(--btnink)}#cal button:disabled{opacity:.45}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--soft)}.lg i{display:inline-block;width:12px;height:12px;margin-right:4px;border-radius:3px;vertical-align:-1px}#streak{margin:0;font-size:18px}#streak b{color:var(--btn)}#cday{margin:0 0 8px;min-height:24px}
 #share{width:100%;margin-top:20px}dialog{width:min(640px,calc(100vw - 24px));padding:20px 16px;border:1px solid var(--line);border-radius:16px;background:var(--field);color:var(--ink)}dialog::backdrop{background:#000a}dialog p{margin:0 0 14px}dialog img{display:block;width:100%;border-radius:10px;margin-bottom:14px}dialog .row button{flex:1;white-space:nowrap;padding:0 8px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:12px;display:flex;gap:14px;align-items:center;z-index:5;white-space:nowrap}
 @media(max-width:480px){.g{grid-template-columns:50px 1fr 1fr;gap:6px}.g input{padding:0 6px}}
@@ -67,9 +73,9 @@ li .m{display:flex;gap:4px 16px;flex-wrap:wrap}.gain{display:flex;align-items:ce
 <label>닉네임<input id="rname" maxlength="12" placeholder="한글, 영문, 숫자 12자까지"></label><label>초대 주소<input id="rurl" placeholder="https://script.google.com/macros/s/…/exec"></label>
 <button class="go" id="rjoin" style="width:100%">참가하기</button><p class="note">방 친구에게는 닉네임과 날짜별 사냥 시간, 메소, 조각, 경험치 합계만 보여요. 언제든 나갈 수 있고, 나가면 올린 기록도 지워져요.</p></form>
 <div id="room" hidden><div class="top" style="margin-bottom:12px"><h2>우리 방 랭킹</h2><small id="rn"></small></div><div class="tabs" id="rp"></div><div class="tabs" id="rm"></div><p id="gap"></p><ol id="rl"></ol>
-<div class="row" style="margin-top:20px"><button type="button" id="rph" style="width:100%">핸드폰으로 보기</button></div>
+<div class="row" id="rphone" hidden style="margin-top:20px"><button type="button" id="rph" style="width:100%">핸드폰으로 보기</button></div>
 <div class="row foot"><button type="button" id="rre">새로고침</button><button type="button" id="rinv">초대 주소 복사</button><button type="button" id="rout">방 나가기</button></div></div><p id="rmsg" role="status"></p></div>
-<div id="mine"><section><div class="row" id="per"></div><div class="row" id="mon" hidden><button id="mprev" aria-label="이전 달">‹</button><b id="mname" aria-live="polite"></b><button id="mnext" aria-label="다음 달">›</button></div><div class="row" id="view"><div class="seg" id="vw" role="group" aria-label="보기"></div><div class="seg" id="rt" role="group" aria-label="그래프 기준"></div></div><div id="sum" aria-live="polite"></div><div id="gr"></div><button type="button" id="share" hidden aria-live="polite">공유하기</button></section>
+<div id="mine"><div id="recap" role="status" hidden><b id="rcname"></b><button type="button" class="go" id="rcgo">결산 보기</button></div><div id="best" role="status" hidden><div><b>신기록!</b><div id="blist"></div></div><button type="button" id="bclose">닫기</button></div><section><div class="row" id="per"></div><div class="row" id="mon" hidden><button id="mprev" aria-label="이전 달">‹</button><b id="mname" aria-live="polite"></b><button id="mnext" aria-label="다음 달">›</button></div><div class="row" id="view"><div class="seg" id="vw" role="group" aria-label="보기"></div><div class="seg" id="rt" role="group" aria-label="그래프 기준"></div></div><div id="sum" aria-live="polite"></div><div id="gr"></div><div id="lv" hidden></div><button type="button" id="share" hidden aria-live="polite">공유하기</button></section>
 <section><form id="f" novalidate autocomplete="off">
 <div class="top"><h2 id="mode">오늘 사냥</h2><input type="date" id="date" aria-label="날짜"></div>
 <div id="timer"><div><span id="tl">사냥 타이머</span><span id="pot"></span></div><div id="clock" role="timer">0:00:00</div></div>
@@ -79,6 +85,8 @@ li .m{display:flex;gap:4px 16px;flex-wrap:wrap}.gain{display:flex;align-items:ce
 <div id="res" aria-live="polite"></div>
 <div class="row"><button id="save" disabled>불러오는 중</button><button type="button" id="cancel" hidden>수정 취소</button></div>
 <p id="msg" role="status"></p></form></section>
+<section><div class="top" style="margin-bottom:8px"><h2>사냥 달력</h2><div class="row" style="flex-wrap:nowrap"><button type="button" id="cprev" aria-label="이전 달">‹</button><b id="cname" aria-live="polite" style="white-space:nowrap"></b><button type="button" id="cnext" aria-label="다음 달">›</button></div></div>
+<p id="streak"></p><div id="cal"></div><p id="cday" role="status"></p><div class="lg"><span><i class="l1"></i>1시간 미만</span><span><i class="l2"></i>1시간~</span><span><i class="l3"></i>2시간~</span><span><i class="l4"></i>4시간~</span></div></section>
 <section><h2 id="ht">사냥 기록</h2><p id="empty">기록을 불러오고 있어요.</p><ul id="tb"></ul><button id="morebtn" hidden>더 보기</button>
 <h3 style="margin-top:32px">백업</h3><p style="margin:8px 0 12px">기록은 이 브라우저에만 저장돼요. 방문 기록이나 사이트 데이터를 지우면 함께 사라질 수 있으니 가끔 백업해 두세요.</p>
 <div class="row"><button id="exp">백업 파일 저장</button><button id="imp">백업 불러오기</button><input type="file" id="file" accept=".json,application/json" hidden></div><p id="bmsg" role="status"></p></section>
@@ -166,8 +174,8 @@ const submit=async act=>{if(!col||busy)return;if(!edit&&!dateTouched)$('date').v
   if(calc(r).x<0)return err('끝 경험치가 시작보다 낮아요. 레벨 업했다면 시작과 끝 레벨을 모두 적어 주세요.','el');
   if(!r.min)return err('총 사냥 시간을 적어 주세요.','h')}
  r.id=edit||'r'+Date.now()+Math.random().toString(36).slice(2,6);r.at=old?old.at:Date.now();
- busy=true;live();
- try{await db.doc(col+'/'+r.id).set(r);rows=sort([...rows.filter(x=>x.id!==r.id),r]);busy=false;fresh();say(act==='start'?'타이머를 시작했어요. 창을 닫아도 시간은 계속 흘러요.':act==='stop'&&!r.done?'끝 조각, 메소, 경험치를 적고 기록 완료를 누르면 결과가 나와요.':r.done?'저장했어요. '+line(r):'');draw();if(r.done)scrollTo(0,0);if(act==='stop'&&!r.done)$('ef').focus()}
+ busy=true;live();const first=r.done&&!(old&&old.done);
+ try{await db.doc(col+'/'+r.id).set(r);rows=sort([...rows.filter(x=>x.id!==r.id),r]);busy=false;fresh();say(act==='start'?'타이머를 시작했어요. 창을 닫아도 시간은 계속 흘러요.':act==='stop'&&!r.done?'끝 조각, 메소, 경험치를 적고 기록 완료를 누르면 결과가 나와요.':r.done?'저장했어요. '+line(r):'');if(first)cheer(r);else if(act==='start')$('bclose').onclick();draw();if(r.done)scrollTo(0,0);if(act==='stop'&&!r.done)$('ef').focus()}
  catch(x){busy=false;say('저장하지 못했어요. 적은 값은 그대로 있으니 잠시 뒤 다시 눌러 주세요.',1);$('msg').scrollIntoView({block:'center'});live()}};
 $('f').onsubmit=e=>{e.preventDefault();submit()};
 const toOpen=()=>{const o=openRec();if(o&&edit!==o.id){edit=o.id;put(o);mode()}return o};
@@ -220,8 +228,8 @@ $('gr').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key
 // 공유하기: 지금 보는 요약을 그림으로 그려 복사하거나 저장
 let card=null,pic=null;
 const icon=k=>new Promise((ok,no)=>{const e=document.createElement('em');e.className='i i-'+k;document.body.append(e);const u=getComputedStyle(e).backgroundImage.slice(5,-2);e.remove();const g=new Image();g.onload=()=>ok(g);g.onerror=no;g.src=u});
-const paint=async({t,label,rows})=>{const W=650,H=380,F='"Noto Sans KR","Malgun Gothic",sans-serif',c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.scale(2,2);
- const all=label+dur(t.min)+'사냥소재비번'+rows.map(r=>r.join('')).join('');
+const paint=async({t,label,rows,month,D,days,run,best,bestText})=>{const W=650,H=month?690:380,F='"Noto Sans KR","Malgun Gothic",sans-serif',c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.scale(2,2);
+ const all=label+dur(t.min)+'사냥소재비번결산일월화수목금토최고의날연속시간메소'+(bestText||'')+rows.map(r=>r.join('')).join('');
  await Promise.race([Promise.all([400,700].map(w=>document.fonts.load(w+' 20px "Noto Sans KR"',all))).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
  const im=Object.fromEntries(await Promise.all(['t','p','m','f','x'].map(async k=>[k,await icon(k)])));
  x.fillStyle='#191614';x.fillRect(0,0,W,H);x.imageSmoothingEnabled=false;x.textBaseline='alphabetic';
@@ -230,13 +238,18 @@ const paint=async({t,label,rows})=>{const W=650,H=380,F='"Noto Sans KR","Malgun 
  pic('t',20,20,26);let l=put(dur(t.min),52,40,'700 19px','#f5eeea');l=put(' 사냥',l,40,'400 19px','#f5eeea')+16;pic('p',l,20,26);l=put('소재비 ',l+33,40,'400 19px','#f5eeea');put(t.pot+'번',l,40,'700 19px','#f5eeea');
  x.textAlign='right';put(label,W-20,40,'400 16px','#b8aaa3');x.textAlign='left';
  rows.forEach(([k,big,small,neg],i)=>{const y=66+i*102;pic(k,20,y+8,60);let s=54;do x.font='700 '+s+'px '+F;while(x.measureText(big).width>W-116&&--s>20);put(big,96,y+56,'700 '+s+'px',neg?'#ff91a8':'#ff8a5e');put(small,96,y+82,'400 15px','#b8aaa3')});
+ if(month){x.strokeStyle='#443b36';x.beginPath();x.moveTo(20,378);x.lineTo(W-20,378);x.stroke();
+  put('최고의 날',20,412,'400 15px','#b8aaa3');put(best,20,446,'700 28px','#ffd04a');put(bestText,20,472,'400 15px','#f5eeea');
+  put('사냥한 날',20,524,'400 15px','#b8aaa3');put(days+'일',20,558,'700 28px','#f5eeea');put('가장 길게 연속으로',20,606,'400 15px','#b8aaa3');put(run+'일',20,640,'700 28px','#f5eeea');
+  const y=+month.slice(0,4),m=+month.slice(5),off=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate(),X=322,S=44;x.textAlign='center';[...'일월화수목금토'].forEach((d,i)=>put(d,X+i*S+20,406,'400 13px','#b8aaa3'));
+  for(let i=1;i<=n;i++){const q=off+i-1,l=X+q%7*S,u=416+(q/7|0)*S,h=heat((D[month+'-'+pad(i)]||{}).min);x.fillStyle=['#24201d','#4a2f25','#8a4a33','#c96c48','#ff8a5e'][h];x.beginPath();x.roundRect(l,u,40,40,7);x.fill();put(i,l+20,u+26,'500 15px',h>2?'#1f1a18':h?'#f5eeea':'#b8aaa3')}x.textAlign='left'}
  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('blob')),'image/png'))};
 const copy=p=>{try{return navigator.clipboard.write([new ClipboardItem({'image/png':p})])}catch(e){return Promise.reject(e)}};
 const told=(p)=>copy(p).then(()=>$('smsg').textContent='이미지를 복사했어요. 카톡이나 디스코드에 Ctrl+V로 붙여 넣으세요.',()=>$('smsg').textContent='자동 복사가 안 됐어요. 아래 그림을 오른쪽 클릭하거나 길게 눌러 복사해 주세요.');
 const local=location.protocol==='file:'||location.hostname==='127.0.0.1';let dl=null;
 if(local)$('ssave').hidden=false;else if(self.claude&&claude.use)claude.use('downloads').then(d=>{dl=d;$('ssave').hidden=!d});
 // 누르면 창 없이 바로 복사하고 버튼 글로 알린다. 복사가 막혔을 때만 창을 연다
-const shareText=$('share').textContent;let shareT=0;const shareSay=t=>{clearTimeout(shareT);$('share').textContent=t;shareT=setTimeout(()=>$('share').textContent=shareText,2500)};
+const shareText=()=>card&&card.month?+card.month.slice(5)+'월 결산 이미지 복사':'공유하기';let shareT=0;const shareSay=t=>{clearTimeout(shareT);$('share').textContent=t;shareT=setTimeout(()=>{shareT=0;$('share').textContent=shareText()},2500)};
 $('share').onclick=async()=>{if(!card)return;pic=null;const p=paint(card),done=copy(p).then(()=>true,()=>false);let b;try{b=await p}catch(e){return shareSay('이미지를 만들지 못했어요. 다시 눌러 주세요')}
  if(await done)return shareSay('이미지를 복사했어요. Ctrl+V로 붙여 넣으세요');
  pic=b;const old=$('simg').src;$('simg').src=URL.createObjectURL(b);$('simg').hidden=false;if(old)URL.revokeObjectURL(old);$('smsg').textContent='자동 복사가 안 됐어요. 아래 그림을 오른쪽 클릭하거나 길게 눌러 복사해 주세요.';if(!$('sdlg').open)$('sdlg').showModal()};
@@ -245,18 +258,53 @@ $('ssave').onclick=async()=>{if(!pic)return;const filename='maple-hunt-'+today()
  if(local){const a=document.createElement('a');a.href=$('simg').src;a.download=filename;a.click();$('smsg').textContent='이미지를 저장했어요. 다운로드 폴더를 확인해 주세요.';return}
  try{await dl.save({filename,data:pic});$('smsg').textContent='이미지를 저장했어요.'}catch(e){$('smsg').textContent='이미지를 저장하지 못했어요.'}};
 $('sclose').onclick=()=>$('sdlg').close();$('sdlg').onclick=e=>{if(e.target===$('sdlg'))$('sdlg').close()};
-const draw=()=>{const mo=period==='month',ms=rows.map(r=>r.date.slice(0,7)).concat(today().slice(0,7)).sort(),mt=+ym.slice(0,4)+'년 '+ +ym.slice(5)+'월';
+// 레벨업 예상: 200레벨부터 다음 레벨까지 필요한 경험치 (메애기 경험치표, 2026-12-17 최고 레벨 350 기준)
+const EXP=[2207026470,2471869646,2768494003,3100713283,3472798876,3889534741,4356278909,4879032378,5464516263,6120258214,7344309856,8152183940,9048924173,10044305832,11149179473,13379015367,14583126750,15895608157,17326212891,18885572051,22662686461,24249074513,25946509728,27762765408,29706158986,35647390783,38142708137,40812697706,43669586545,46726457603,56071749123,57753901596,59486518643,61271114202,63109247628,75731097153,78003030067,80343120969,82753414598,85236017035,102283220442,105351717055,108512268566,111767636622,115120665720,138144798864,142289142829,146557817113,150954551626,155483188174,186579825808,192177220582,197942537199,203880813314,209997237713,216297154844,222786069489,229469651573,236353741120,243444353353,1731919984062,1749239183902,1766731575741,1784398891498,1802242880412,2342915744535,2366344901980,2390008350999,2413908434508,2438047518853,5412465491853,5466590146771,5521256048238,5576468608720,5632233294807,11377111255510,12514822381061,13766304619167,15142935081083,16657228589191,33647601750165,37012361925181,40713598117699,44784957929468,49263453722414,99512176519276,109463394171203,120409733588323,132450706947155,145695777641870,294305470836577,323736017920234,356109619712257,391720581683482,430892639851830,870403132500696,957443445750765,1053187790325841,1158506569358425,1274357226294267,1592946532867833,1624805463525189,1657301572795692,1690447604251605,1724256556336637,2155320695420796,2198427109329212,2242395651515796,2287243564546112,2332988435837034,2916235544796292,2974560255692218,3034051460806062,3094732490022183,3156627139822626,3945783924778282,4024699603273847,4105193595339324,4187297467246110,4271043416591032,5338804270738790,5445580356153566,5554491963276637,5665581802542170,5778893438593014,11557786877186028,11788942614729748,12024721467024344,12265215896364832,12510520214292128,15638150267865160,15950913273222464,16269931538686914,16595330169460652,16927236772849866,21159045966062332,21582226885383580,22013871423091252,22454148851553076,22903231828584136,28629039785730170,29201620581444772,29785652993073668,30381366052935140,30988993373993844,38736241717492300,39510966551842150,40301185882878990,41107209600536580,41929353792547310];
+const need=l=>EXP[l-200];
+const ahead=()=>{const h=rows.filter(r=>r.done&&r.e.x!=null),z=h[0];if(!z)return null;const L=z.e.l??z.s.l,x=z.e.x,o=h.filter(r=>r.min).slice(0,5);if(L>=350||x>=100||!o.length)return null;
+ const raw=r=>{const a=r.s.l??r.e.l??L,b=r.e.l??a;if(!need(a)||!need(b))return null;let t=(need(b)*r.e.x-need(a)*r.s.x)/100;for(let i=a;i<b;i++)t+=need(i);return t};
+ const v=o.map(raw),ok=!!need(L)&&v.every(n=>n!=null),got=ok?v.reduce((a,b)=>a+b,0):add(o).x,hour=got/o.reduce((a,r)=>a+r.min,0)*60,left=ok?need(L)*(100-x)/100:100-x;
+ return hour>0?{L,x,n:o.length,h:left/hour,left:ok?left:null}:null};
+const about=h=>h<1?'약 '+Math.max(1,Math.round(h*60))+'분':'약 '+Math.round(h).toLocaleString()+'시간';
+const drawLv=()=>{const a=ready&&ahead();$('lv').hidden=!a;if(a)$('lv').innerHTML=`<p>${ic('x')} 이 속도면 ${a.L?'Lv.'+(a.L+1):'레벨업'}까지 <b>${about(a.h)}</b></p><small>${a.L?'지금 Lv.'+a.L+' ':'지금 '}${pct(a.x)}${a.left?' · 남은 경험치 '+won(a.left,1):''} · 최근 사냥 ${a.n}번 속도 기준${a.L?'':'. 시작 레벨을 한 번 적어 두면 레벨업한 뒤에도 정확해요.'}</small>`};
+// 신기록: 시간당은 10분 넘게 사냥한 것끼리, 하루 합계는 날짜끼리 견준다. 비교할 기록이 있을 때만 알린다
+const RK=[['m','메소',n=>won(n,1)],['f','조각',n=>cnt(Math.round(n*10)/10)]];
+const speed=(r,k)=>{const c=calc(r);return r.done&&c.min>=10&&c[k]>0?c[k]/c.min*60:null};
+const byDay=list=>{const o={};for(const r of list){const c=calc(r),d=o[r.date]=o[r.date]||{m:0,f:0,x:0,min:0,pot:0,n:0};for(const k of ['m','f','x','min','pot'])d[k]+=c[k]||0;d.n++}return o};
+const beat=r=>{const old=rows.filter(q=>q.done&&q.id!==r.id),out=[],top=a=>a.length?Math.max(...a):null;
+ for(const [k,n,f] of RK){const v=speed(r,k),p=top(old.map(q=>speed(q,k)).filter(q=>q!=null));if(v!=null&&p!=null&&v>p)out.push(['시간당 '+n,f(v),f(p)])}
+ const D=byDay(old),was=D[r.date]||{m:0,f:0,min:0},c=calc(r);for(const [k,n,f] of [...RK,['min','사냥 시간',dur]]){const p=top(Object.keys(D).filter(d=>d!==r.date).map(d=>D[d][k])),v=was[k]+(c[k]||0);if(p>0&&v>p&&was[k]<=p)out.push(['하루 '+n,f(v),f(p)])}return out};
+let bestId=null;
+const cheer=r=>{const b=beat(r);bestId=b.length?r.id:null;$('best').hidden=!b.length;$('blist').innerHTML=b.map(([n,v,p])=>`<p>${n} 최고 <b>${v}</b> <span style="color:var(--soft)">이전 ${p}</span></p>`).join('')};
+$('bclose').onclick=()=>{bestId=null;$('best').hidden=true};
+const tops=()=>{const o={};for(const [k,n] of RK){let b=null,c=0;for(const r of rows){const v=speed(r,k);if(v==null)continue;c++;if(!b||v>b[0])b=[v,r.id]}if(c>1)(o[b[1]]=o[b[1]]||[]).push('시간당 '+n+' 최고')}return o};
+// 사냥 달력과 연속 사냥
+const shift=(d,n)=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()+n);return iso(t)};
+const runs=days=>{const s=new Set(days),t=today();let now=0,max=0;for(let d=s.has(t)?t:shift(t,-1);s.has(d);d=shift(d,-1))now++;for(const d of s)if(!s.has(shift(d,-1))){let n=1;while(s.has(shift(d,n)))n++;max=Math.max(max,n)}return {now,max,today:s.has(t)}};
+const heat=m=>!m?0:m<60?1:m<120?2:m<240?3:4;let cm=today().slice(0,7),cd=null;
+const drawCal=()=>{if(!ready)return;const D=byDay(rows.filter(r=>r.done)),ks=Object.keys(D),s=runs(ks),y=+cm.slice(0,4),m=+cm.slice(5),n=new Date(y,m,0).getDate(),first=ks.concat(today()).sort()[0].slice(0,7);
+ $('streak').innerHTML=s.now?`<b>${s.now}일 연속</b> 사냥${s.today?' 중':', 오늘도 하면 '+(s.now+1)+'일째'}${s.max>s.now?` <span style="color:var(--soft)">최고 ${s.max}일</span>`:''}`:s.max?`오늘 사냥하면 1일째 <span style="color:var(--soft)">최고 ${s.max}일 연속</span>`:'사냥을 끝내면 달력이 채워져요.';
+ $('cname').textContent=y+'년 '+m+'월';$('cprev').disabled=cm<=first;$('cnext').disabled=cm>=today().slice(0,7);
+ $('cal').innerHTML=[...'일월화수목금토'].map(d=>`<span>${d}</span>`).join('')+'<i></i>'.repeat(new Date(y,m-1,1).getDay())+Array.from({length:n},(_,i)=>{const d=cm+'-'+pad(i+1),q=D[d];return `<button type="button" data-d="${d}" class="l${q?heat(q.min):0}${d===today()?' now':''}" aria-pressed="${d===cd}" aria-label="${m}월 ${i+1}일 ${q?dur(q.min)+' 사냥':'기록 없음'}"${d>today()?' disabled':''}>${i+1}</button>`}).join('');
+ const q=cd&&D[cd],mo=ks.filter(d=>d.startsWith(cm));$('cday').textContent=cd?+cd.slice(5,7)+'월 '+ +cd.slice(8)+'일 '+(q?dur(q.min)+' 사냥 · '+plus(q.m,n=>won(n,1))+' 메소 · 조각 '+plus(q.f,cnt):'기록 없음'):mo.length?`${m}월에 ${mo.length}일, ${dur(mo.reduce((a,d)=>a+D[d].min,0))} 사냥했어요.`:'이 달에는 기록이 없어요.'};
+$('cal').onclick=e=>{const b=e.target.closest('button');if(!b)return;cd=cd===b.dataset.d?null:b.dataset.d;drawCal();const f=$('cal').querySelector(`[data-d="${b.dataset.d}"]`);if(f)f.focus()};
+$('cprev').onclick=()=>{cm=mv(cm,-1);cd=null;drawCal()};$('cnext').onclick=()=>{cm=mv(cm,1);cd=null;drawCal()};
+// 월말 결산: 새 달 첫 주에 지난달 결산을 알리고, 월별 보기의 공유 버튼이 결산 그림을 만든다
+const drawRecap=()=>{const p=mv(today().slice(0,7),-1);let seen='';try{seen=localStorage['maple-recap']||''}catch(e){}$('recap').hidden=!(ready&&+today().slice(8)<=7&&seen!==p&&rows.some(r=>r.done&&r.date.startsWith(p)));$('rcname').textContent=+p.slice(5)+'월 결산이 나왔어요'};
+$('rcgo').onclick=()=>{const p=mv(today().slice(0,7),-1);try{localStorage['maple-recap']=p}catch(e){}ym=p;$('per').querySelector('[data-k=month]').click()};
+const monthCard=(q,list)=>{const D=byDay(list),ks=Object.keys(D).sort(),k=ks.some(d=>D[d].m>0)?'m':'min',b=ks.reduce((a,d)=>D[d][k]>D[a][k]?d:a),z=D[b];let run=0,max=0,prev='';for(const d of ks){run=prev&&shift(prev,1)===d?run+1:1;max=Math.max(max,run);prev=d}return {month:q,D,days:ks.length,run:max,best:+b.slice(5,7)+'월 '+ +b.slice(8)+'일',bestText:(z.m>0?plus(z.m,n=>won(n,1))+' 메소 · ':'')+dur(z.min)+' 사냥'}};
+const draw=()=>{drawLv();drawCal();drawRecap();if(bestId&&!rows.some(r=>r.id===bestId)){bestId=null;$('best').hidden=true}const T=tops();const mo=period==='month',ms=rows.map(r=>r.date.slice(0,7)).concat(today().slice(0,7)).sort(),mt=+ym.slice(0,4)+'년 '+ +ym.slice(5)+'월';
  $('mon').hidden=!mo;$('mname').textContent=mt;$('mprev').disabled=ym<=ms[0];$('mnext').disabled=ym>=ms[ms.length-1];
  const seen=mo?rows.filter(r=>r.date.slice(0,7)===ym):rows;$('ht').textContent=mo?mt+' 사냥 기록':'사냥 기록';
  const done=rows.filter(r=>r.done),d=new Date();d.setHours(12);d.setDate(d.getDate()-(period==='today'?0:+period-1||0));const from=period==='all'?'':iso(d);
  const list=mo?seen.filter(r=>r.done):done.filter(r=>r.date>=from&&(period==='all'||r.date<=today())),t=add(list);
  const sums=[['m','메소',t.m,n=>won(n,1)],['f','조각',t.f,n=>cnt(Math.round(n*10)/10)],['x','경험치',t.x,pct]];
- card=ready&&list.length?{t,label:period==='today'?+today().slice(5,7)+'월 '+ +today().slice(8)+'일':mo?mt:period==='all'?'전체':'최근 '+period+'일',rows:sums.map(([k,n,v,f])=>[k,plus(v,f),n+' · 시간당 '+f(v/t.min*60),v<0])}:null;$('share').hidden=!card;
+ card=ready&&list.length?{t,label:mo?mt+' 결산':period==='today'?+today().slice(5,7)+'월 '+ +today().slice(8)+'일':period==='all'?'전체':'최근 '+period+'일',rows:sums.map(([k,n,v,f])=>[k,plus(v,f),n+' · 시간당 '+f(v/t.min*60),v<0]),...(mo&&list.length?monthCard(ym,list):{})}:null;$('share').hidden=!card;if(!shareT)$('share').textContent=shareText();
  $('sum').innerHTML=!ready?'':list.length?`<p>${ic('t')} <b>${dur(t.min)}</b> 사냥 &nbsp;${ic('p')} 소재비 <b>${t.pot}번</b></p>${gview?'':sums.map(([k,n,v,f])=>`<div class="big">${ic(k)}<div><b class="${v<0?'neg':''}">${plus(v,f)}</b><small>${n} · 시간당 ${f(v/t.min*60)}</small></div></div>`).join('')}`:`<p>${period==='today'?'오늘은 아직':mo?'이 달에는':'이 기간에는'} 끝낸 사냥이 없어요.</p>`;
  $('rt').hidden=$('gr').hidden=!(ready&&gview&&list.length);if($('gr').hidden)G=null;else chart(list);
  if(!ready)return;$('empty').hidden=!!seen.length;$('empty').textContent=mo&&rows.length?'이 달에는 기록이 없어요.':'아직 기록이 없어요. 시작 값을 적고 사냥 시작을 눌러 보세요.';
  $('tb').innerHTML=seen.slice(0,shown).map(r=>{const c=calc(r),day='일월화수목금토'[new Date(r.date+'T12:00').getDay()];
- return `<li data-id="${esc(r.id)}"><div class="t"><span>${esc(r.date.slice(0,4)===today().slice(0,4)?'':r.date.slice(0,4)+'년 ')}${+r.date.slice(5,7)}월 ${+r.date.slice(8)}일 (${day})</span><span><button data-a="e">${r.done?'수정':'이어 적기'}</button><button data-a="d">삭제</button></span></div>${r.done?`<p class="m"><span>${ic('t')} ${dur(c.min)} 사냥</span><span>${ic('p')} 소재비 ${c.pot}번</span></p>${gains(r,c)}`:`<p class="m">${r.run?'사냥 중':r.end?'끝 값 입력 전':r.acc?'일시정지':'시작 값만 저장'}</p>`}</li>`}).join('');
+ return `<li data-id="${esc(r.id)}"><div class="t"><span>${esc(r.date.slice(0,4)===today().slice(0,4)?'':r.date.slice(0,4)+'년 ')}${+r.date.slice(5,7)}월 ${+r.date.slice(8)}일 (${day})</span><span><button data-a="e">${r.done?'수정':'이어 적기'}</button><button data-a="d">삭제</button></span></div>${r.done?`<p class="m"><span>${ic('t')} ${dur(c.min)} 사냥</span><span>${ic('p')} 소재비 ${c.pot}번</span>${(T[r.id]||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</p>${gains(r,c)}`:`<p class="m">${r.run?'사냥 중':r.end?'끝 값 입력 전':r.acc?'일시정지':'시작 값만 저장'}</p>`}</li>`}).join('');
  $('morebtn').hidden=seen.length<=shown};
 $('morebtn').onclick=()=>{shown+=30;draw()};
 $('tb').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const r=rows.find(x=>x.id===b.closest('li').dataset.id);if(!r)return;
