@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <title>메이플 사냥 일지</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="app-version" content="6">
+<meta name="app-version" content="7">
 <meta name="color-scheme" content="dark">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <style>
@@ -76,9 +76,9 @@ button.go{border:0}.seg{border:0;border-radius:14px;background:var(--bg)}.seg bu
 #mine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,372px);gap:16px;align-items:stretch}#best,#recap,.hunt,.log{grid-column:1/-1;margin:0}#upd{border:0;border-radius:24px;background:var(--btn);color:#fff}#upd small{color:#fff}#upd .go,#recap .go,#best button{background:#fff;color:var(--bg)}
 #best,#recap{border:0;border-radius:28px;padding:20px 24px;background:linear-gradient(100deg,#5865f2,#8a45d6 60%,#c42a97)}#best>div>b{font:700 34px/1 var(--dp);color:#fff}#blist{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#blist p{margin:0;padding:8px 14px;border-radius:14px;background:#0a0d3ab0}#recap b{font:700 22px/1.2 var(--dp)}
 .hunt{padding:28px;border-radius:36px;background:linear-gradient(115deg,#5865f2,#7046d2 50%,#d63bab)}
-.hunt form{display:grid;grid-template-columns:1.05fr 1fr;grid-template-areas:"top bx" "tm bx" "ctl bx" "res bx";grid-template-rows:auto 1fr auto auto;gap:0 28px}.hunt .top{grid-area:top;margin:0}.hunt #timer{grid-area:tm;align-self:center;container-type:inline-size}.hunt #ctl{grid-area:ctl}.hunt .out{grid-area:res}.hunt .bx{grid-area:bx;align-self:center;padding:18px 20px 12px;border-radius:24px;background:var(--bg)}
+.hunt form{display:grid;grid-template-columns:1.05fr 1fr;grid-template-areas:"top bx" "tm bx" "ctl bx" "res bx";grid-template-rows:auto 1fr auto auto;gap:0 28px}.hunt .top{grid-area:top;margin:0}.hunt #timer{grid-area:tm;align-self:center;container-type:inline-size}.hunt #ctl{grid-area:ctl}.hunt .out{grid-area:res;margin-top:10px}.hunt .bx{grid-area:bx;align-self:center;padding:18px 20px 12px;border-radius:24px;background:var(--bg)}
 #date{border:0;background:#0a0d3a88}#timer,#timer.on{margin:8px 0;padding:0;border:0}#timer span{color:#fff;font-size:17px}#timer #tl{margin-bottom:6px}#timer #tl{display:inline-block;padding:4px 16px;border-radius:50px;background:#0a0d3a88;font-weight:700}#timer.on #tl{background:var(--gr);color:#000}#clock,#timer.on #clock{color:#fff;font:700 min(26.800cqw,142px)/1.1 var(--dp)}#timer #clock.long{font-size:min(23cqw,142px)}#timer #pot{font-size:18px}#timer #pot:not(:empty)::before{content:"";display:inline-block;width:26px;height:26px;margin-right:6px;vertical-align:-6px;background:var(--pot) center/contain no-repeat;image-rendering:pixelated}
-#ctl{margin:12px 0 0;gap:10px}#ctl button{min-height:66px;border-radius:16px;font:700 25px/1 var(--dp);background:#0a0d3a99}#ctl .go,#save.go{background:var(--gr);color:#000}form:has(#cancel:not([hidden])) #ctl .go{background:#0a0d3a99;color:#fff}#save{min-height:58px;flex:1;border-radius:16px;font:700 21px/1 var(--dp)}#cancel{min-height:58px}.out .bad{color:#fff;padding:10px 14px;border-radius:14px;background:#0a0d3ab0}#res{margin:12px 0}
+#timer #tman{min-height:44px;padding:0 20px;border-radius:50px;background:#0a0d3a88;color:#fff;font-size:16px}#ctl{margin:12px 0 0;gap:10px}#ctl button{min-height:66px;border-radius:16px;font:700 25px/1 var(--dp);background:#0a0d3a99}#ctl .go,#save.go{background:var(--gr);color:#000}form:has(#cancel:not([hidden])) #ctl .go{background:#0a0d3a99;color:#fff}#save{min-height:58px;flex:1;border-radius:16px;font:700 21px/1 var(--dp)}#cancel{min-height:58px}.out .bad{color:#fff;padding:10px 14px;border-radius:14px;background:#0a0d3ab0}#res{margin:12px 0}
 .bx .g{grid-template-columns:86px 1fr 1fr}.bx input{height:50px;border:2px solid transparent;background:var(--card);font-weight:700}.bx .g>:last-child input{background:#fff;color:var(--bg)}.bx .g>:last-child input::placeholder{color:#5b608c}.bx input::placeholder{color:#a3a9dc;font-weight:400}.bx #timerow input,.bx #timerow .u:last-child input{background:var(--card);color:var(--ink)}
 #sum{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}#sum p{grid-column:1/-1}#sum .big{margin:0;padding:16px;border-radius:22px;background:var(--field);display:flex;flex-direction:column;align-items:flex-start;gap:10px}#sum .big .i{width:52px;height:52px}#sum .big b{font:700 clamp(26px,3vw,34px)/1.15 var(--dp);color:var(--ink)}
 #sum .big small{line-height:1.6}#sum .big small.n{color:var(--ink);font-weight:500}#sum .big small b{display:inline;font:500 14px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink)}#lv{margin-top:14px;padding:16px 18px;border:0;border-radius:22px;background:var(--field)}#lv p b{font:700 25px/1.1 var(--dp);color:#ff8fdc}#share{background:#fff;color:var(--bg);font-weight:700}#gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}#gr .ch{margin-top:16px;padding:16px;border-radius:22px;background:var(--field)}.ch h3 b{font:700 24px/1.2 var(--dp)}
@@ -105,9 +105,9 @@ dialog{border:0;border-radius:28px;background:var(--card)}
 <div class="row foot"><button type="button" id="rre">새로고침</button><button type="button" id="rinv">초대 주소 복사</button><button type="button" id="rout">방 나가기</button></div></div><p id="rmsg" role="status"></p></div>
 <div id="mine"><div id="recap" role="status" hidden><b id="rcname"></b><button type="button" class="go" id="rcgo">결산 보기</button></div><div id="best" role="status" hidden><div><b>신기록!</b><div id="blist"></div></div><button type="button" id="bclose">닫기</button></div><section class="hunt"><form id="f" novalidate autocomplete="off">
 <div class="top"><h2 id="mode">오늘 사냥</h2><input type="date" id="date" aria-label="날짜"></div>
-<div id="timer"><div><span id="tl">사냥 타이머</span><span id="pot"></span></div><div id="clock" role="timer">0:00:00</div></div>
+<div id="timer"><div><span id="tl">사냥 타이머</span><span id="pot"></span></div><div id="clock" role="timer">0:00:00</div><button type="button" id="tman" hidden>타이머 없이 기록</button></div>
 <div class="bx"><div class="g h"><b></b><b>시작</b><b>끝</b></div><div id="sides"></div>
-<div class="g" id="timerow" hidden><b>시간</b><div class="u"><input id="h" inputmode="numeric" aria-label="사냥 시간, 시간">시간</div><div class="u"><input id="mi" inputmode="numeric" aria-label="사냥 시간, 분">분</div></div>
+<div class="g" id="timerow" hidden><b>시간</b><div class="u"><input id="h" inputmode="numeric" placeholder="0" aria-label="사냥 시간, 시간">시간</div><div class="u"><input id="mi" inputmode="numeric" placeholder="0" aria-label="사냥 시간, 분">분</div></div>
 </div>
 <div class="row" id="ctl"><button type="button" class="go" id="go" disabled>사냥 시작</button><button type="button" id="pause" hidden>일시정지</button><button type="button" class="go" id="stop" hidden>사냥 종료</button></div>
 <div class="out"><div id="res" aria-live="polite"></div>
@@ -162,7 +162,7 @@ const cnt=n=>n==null?'-':n.toLocaleString()+'개',pct=n=>n==null?'-':(+n.toFixed
 const dif=(a,b)=>a==null||b==null?null:b-a;
 const calc=r=>{const {s,e}=r,f=dif(s.f,e.f),m=dif(s.m,e.m);let x=dif(s.x,e.x);if(x!=null&&s.l!=null&&e.l!=null)x+=(e.l-s.l)*100;
  return {f,m,x,min:r.min||0,pot:pots(r.min||0)}};
-let rows=[],edit=null,dirty=false,dateTouched=false,col=null,ready=false,period='today',busy=false,shown=30,gone=null,tt;
+let rows=[],edit=null,dirty=false,dateTouched=false,col=null,ready=false,period='today',busy=false,shown=30,gone=null,tt,man=false; // man: 시간을 직접 적는 중. 타이머가 없으면 지난 사냥 등록, 있으면 타이머 시간 고치기
 const POT=30; // 소재비 1번 = 30분. 1소재비 숫자는 30분 사냥한 만큼의 양이다
 const read=()=>{const v=i=>$(i).value;return {date:v('date'),s:{f:num(v('sf')),m:meso(v('sm')),l:num(v('sl')),x:num(v('sx'))},e:{f:num(v('ef')),m:meso(v('em')),l:num(v('el')),x:num(v('ex'))},min:Math.round((num(v('h'))||0)*60+(num(v('mi'))||0))}};
 const hasEnd=r=>['f','m','x'].some(k=>r.e[k]!=null);
@@ -170,26 +170,33 @@ const hasEnd=r=>['f','m','x'].some(k=>r.e[k]!=null);
 // 소재비 1번 = 30분. 종료를 늦게 누른 3분까지는 다음 번으로 세지 않음
 const pots=m=>m?Math.max(1,Math.ceil((m-3)/30)):0;
 const openRec=()=>rows.find(r=>!r.done),spent=r=>r?(r.acc||0)+(r.run?Math.max(0,Date.now()-r.run):0):0,mins=ms=>Math.max(1,Math.round(ms/60000));
-const tick=()=>{const o=openRec(),t=Math.floor(spent(o)/1000),on=!!(o&&o.run),used=!!(o&&(o.run||o.acc));
+const tick=()=>{const o=openRec(),hand=(man&&!o)||(o&&o.end&&edit===o.id)?read().min:0,t=hand>0&&!(o&&hand===o.min)?hand*60:man&&!o?0:Math.floor(spent(o)/1000),on=!!(o&&o.run),used=!!(o&&(o.run||o.acc));
  $('clock').textContent=Math.floor(t/3600)+':'+pad(Math.floor(t/60)%60)+':'+pad(t%60);$('clock').className=$('clock').textContent.length>7?'long':'';
- $('tl').textContent=on?'사냥 중':o&&o.end?'사냥 종료 · 끝 값을 적어 주세요':used?'일시정지':'사냥 타이머';$('timer').className=on?'on':'';
- $('pot').textContent=on?'소재비 '+(Math.floor(t/1800)+1)+'번째 · '+Math.ceil((1800-t%1800)/60)+'분 남음':used?'소재비 '+pots(mins(t*1000))+'번':'';
+ $('tl').textContent=on?'사냥 중':o&&o.end?'사냥 종료 · 끝 값을 적어 주세요':used?'일시정지':man?'사냥한 시간을 적어 주세요':'사냥 타이머';$('timer').className=on?'on':'';
+ $('pot').textContent=on?'소재비 '+(Math.floor(t/1800)+1)+'번째 · '+Math.ceil((1800-t%1800)/60)+'분 남음':used?'소재비 '+pots(mins(t*1000))+'번':hand>0?'소재비 '+pots(hand)+'번':'';
+ const q=rows.find(x=>x.id===edit);$('ctl').hidden=man;$('tman').hidden=!ready||man||!!(q&&q.done)||!!(o&&o.end);$('tman').textContent=used?'시간 수정':'타이머 없이 기록';$('tman').disabled=busy;
  $('go').hidden=on;$('go').textContent=used?'이어서 사냥':'사냥 시작';$('pause').hidden=!on;$('stop').hidden=!used||!!(o&&o.end);
  $('go').disabled=$('pause').disabled=$('stop').disabled=!ready||busy;$('go').classList.toggle('go',!used)};
 const live=()=>{tick();for(const i of ['sm','em']){const n=meso($(i).value);$(i+'-r').textContent=n==null?'':isNaN(n)?'숫자나 억·만으로 적어 주세요':won(n)+' 메소'}
  const r=read(),o=openRec();if(!r.min&&o&&edit===o.id&&spent(o))r.min=mins(spent(o));const c=calc(r),bits=[c.m!=null&&!isNaN(c.m)&&plus(c.m,n=>won(n,1))+' 메소',extra({f:isNaN(c.f)?null:c.f,x:isNaN(c.x)?null:c.x})].filter(Boolean);$('res').textContent=bits.length?(c.min?dur(c.min)+' 사냥 → ':'')+bits.join(' · '):'';
- const cur=rows.find(x=>x.id===edit),fix=!!(cur&&cur.done);$('timerow').hidden=!fix;$('save').hidden=!!ready&&!fix&&!(cur&&cur.end);
- if(ready){$('save').disabled=busy;$('save').classList.add('go');$('save').textContent=fix?'수정 저장':'기록 완료'}};
+ const cur=rows.find(x=>x.id===edit),fix=!!(cur&&cur.done);const end=!!(cur&&cur.end);$('timerow').hidden=!fix&&!man&&!end;$('save').hidden=!!ready&&!fix&&!man&&!end;
+ if(ready){$('save').disabled=busy;$('save').classList.add('go');$('save').textContent=fix?'수정 저장':man&&o?'시간 바꾸기':'기록 완료'}};
 const put=r=>{const o=r.s,p=r.e||{},t=n=>n==null?'':n.toLocaleString(undefined,{maximumFractionDigits:3});
  Object.entries({date:r.date,sf:t(o.f),sm:t(o.m),sl:t(o.l),sx:t(o.x),ef:t(p.f),em:t(p.m),el:t(p.l),ex:t(p.x),h:r.min?t(r.min/60|0):'',mi:r.min?t(r.min%60):''}).forEach(([k,v])=>$(k).value=v)};
-const mode=()=>{const r=rows.find(r=>r.id===edit);$('mode').textContent=!edit?'오늘 사냥':r&&r.done?'기록 수정':'오늘 사냥';$('cancel').hidden=!edit||!(r&&r.done)};
-const fresh=()=>{dirty=false;dateTouched=false;const open=rows.find(r=>!r.done),last=rows.find(r=>r.done);edit=open?open.id:null;
+const mode=()=>{const r=rows.find(r=>r.id===edit);$('mode').textContent=man&&!openRec()?'직접 기록':!edit?'오늘 사냥':r&&r.done?'기록 수정':'오늘 사냥';$('cancel').hidden=!man&&!(r&&r.done);$('cancel').textContent=man?'취소':'수정 취소'};
+const fresh=()=>{man=false;dirty=false;dateTouched=false;const open=rows.find(r=>!r.done),last=rows.find(r=>r.done);edit=open?open.id:null;
  put(open||{date:today(),s:last?{...last.e,...Object.fromEntries(Object.entries(last.s).filter(([k])=>last.e[k]==null))}:{}});mode();live()};
 const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''};
 $('f').addEventListener('input',e=>{dirty=true;if(e.target.id==='date')dateTouched=true;say('');live()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!dateTouched&&!edit)$('date').value=today()});
-$('cancel').onclick=()=>{fresh();say('')};
-const submit=async act=>{if(!col||busy)return;if(!edit&&!dateTouched)$('date').value=today();
+const byHand=()=>{man=true;dirty=true;const o=toOpen(),m=o?mins(spent(o)):0;$('h').value=m>=60?m/60|0:'';$('mi').value=m?m%60:'';mode();say('');live();$('h').focus()};
+$('tman').onclick=byHand;
+$('cancel').onclick=()=>{if(man){man=false;$('h').value=$('mi').value='';mode();say('');return live()}fresh();say('')};
+// 돌고 있거나 멈춘 타이머의 시간을 적은 값으로 바꾼다. 돌던 중이면 그 시간부터 이어서 흐른다
+const setTime=async()=>{const o=openRec(),m=read().min;if(!o||busy)return;if(!(m>0)){say('사냥한 시간을 숫자로 적어 주세요.',1);return $('h').focus()}
+ const n={...o,acc:m*60000,run:o.run?Date.now():0};busy=true;live();
+ try{await db.doc(col+'/'+n.id).set(n);rows=sort([...rows.filter(x=>x.id!==n.id),n]);man=false;$('h').value=$('mi').value='';mode();say('시간을 '+dur(m)+'으로 바꿨어요.')}catch(x){say('시간을 바꾸지 못했어요. 다시 눌러 주세요.',1)}busy=false;live();draw()};
+const submit=async act=>{if(!col||busy)return;if(man&&!act&&openRec())return setTime();if(!edit&&!dateTouched)$('date').value=today();
  const r=read(),err=(t,i)=>{say(t,1);$(i).focus()};
  for(const i of ['sf','sl','sx','ef','el','ex','h','mi'])if(Number.isNaN(num($(i).value)))return err('숫자로 적어 주세요.',i);
  for(const i of ['sm','em'])if(Number.isNaN(meso($(i).value)))return err('메소는 숫자나 “12억 3000만”처럼 적어 주세요.',i);
@@ -197,11 +204,11 @@ const submit=async act=>{if(!col||busy)return;if(!edit&&!dateTouched)$('date').v
  if(['f','m','x'].every(k=>r.s[k]==null))return err('시작 조각, 메소, 경험치 중 하나는 적어 주세요.','sf');
  const old=rows.find(x=>x.id===edit),ms=spent(old);r.done=act!=='start'&&hasEnd(r);
  if(!act&&!r.done)return err('끝 조각, 메소, 경험치 중 하나는 적어 주세요.','ef');r.acc=old&&old.acc||0;r.run=old&&old.run||0;r.end=!!(old&&old.end);if(old&&old.memo)r.memo=old.memo;
- if(act==='start'){r.run=Date.now();r.end=false;r.min=0}
+ if(act==='start'){if(old&&old.end&&r.min>0&&r.min!==old.min)r.acc=r.min*60000;r.run=Date.now();r.end=false;r.min=0}
  if(act==='stop'||r.done){if(!r.min&&ms)r.min=mins(ms);if(!old||!old.done)r.acc=ms;r.run=0;r.end=true}
  if(r.done){for(const [k,n] of [['f','조각'],['m','메소'],['x','경험치']])if(r.e[k]!=null&&r.s[k]==null)return err('시작 '+n+'도 적어야 얻은 양을 계산할 수 있어요.','s'+k);
   if(calc(r).x<0)return err('끝 경험치가 시작보다 낮아요. 레벨 업했다면 시작과 끝 레벨을 모두 적어 주세요.','el');
-  if(!r.min)return err('총 사냥 시간을 적어 주세요.','h')}
+  if(!(r.min>0)){if($('timerow').hidden){man=true;mode();live()}return err('사냥한 시간을 적어 주세요.','h')}}
  r.id=edit||'r'+Date.now()+Math.random().toString(36).slice(2,6);r.at=old?old.at:Date.now();
  busy=true;live();const first=r.done&&!(old&&old.done);
  try{await db.doc(col+'/'+r.id).set(r);rows=sort([...rows.filter(x=>x.id!==r.id),r]);busy=false;fresh();say(act==='start'?'타이머를 시작했어요. 창을 닫아도 시간은 계속 흘러요.':act==='stop'&&!r.done?'끝 조각, 메소, 경험치를 적고 기록 완료를 누르면 결과가 나와요.':r.done?'저장했어요. '+line(r):'');if(first)cheer(r);else if(act==='start')$('bclose').onclick();draw();if(r.done)scrollTo(0,0);if(act==='stop'&&!r.done)$('ef').focus()}
@@ -338,7 +345,7 @@ const draw=()=>{drawLv();drawCal();drawRecap();if(bestId&&!rows.some(r=>r.id===b
  $('morebtn').hidden=seen.length<=shown};
 $('morebtn').onclick=()=>{shown+=30;draw()};
 $('tb').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const r=rows.find(x=>x.id===b.closest('li').dataset.id);if(!r)return;
- if(b.dataset.a==='e'){edit=r.id;dirty=true;dateTouched=true;put(r);mode();live();say('');$('f').scrollIntoView();$('ef').focus({preventScroll:true});return}
+ if(b.dataset.a==='e'){man=false;edit=r.id;dirty=true;dateTouched=true;put(r);mode();live();say('');$('f').scrollIntoView();$('ef').focus({preventScroll:true});return}
  b.disabled=true;try{await db.doc(col+'/'+r.id).delete();rows=rows.filter(x=>x.id!==r.id);gone=r;if(edit===r.id||!dirty)fresh();draw();$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)}catch(x){b.disabled=false;say('기록을 지우지 못했어요. 다시 시도해 주세요.',1);$('msg').scrollIntoView({block:'center'})}};
 $('undo').onclick=async()=>{const r=gone;try{await db.doc(col+'/'+r.id).set(r);rows=sort([...rows.filter(x=>x.id!==r.id),r]);$('toast').hidden=true;if(!dirty)fresh();draw()}catch(x){$('toast').firstChild.textContent='되돌리지 못했어요';}};
 // 랭킹: 날짜별 합계를 방(구글 시트)에 올리고 모두의 합계를 받아 순위를 만든다
@@ -385,7 +392,7 @@ fetch('/invite').then(q=>q.ok?q.text():'').then(t=>{if(t&&!$('rurl').value)$('ru
 // 새 버전이 있으면 맨 위에 버튼을 띄운다. 누르면 적던 값을 잠깐 보관하고 바꾼다
 const offer=async check=>{const q=await fetch('/update'+(check?'?check':''),check?{method:'POST'}:{});if(!q.ok)throw 0;const u=await q.json();$('upd').hidden=!u.version;$('unote').textContent=u.note||'';return u};
 appAlive.addEventListener('update',()=>offer().catch(()=>{}));offer().catch(()=>{});
-$('ugo').onclick=async()=>{$('ugo').disabled=true;$('ugo').textContent='바꾸는 중';try{const q=await fetch('/update',{method:'POST'});if(!q.ok)throw 0;if(dirty)sessionStorage['maple-draft']=JSON.stringify({v:Object.fromEntries(ids.map(k=>[k,$(k).value])),edit,dt:dateTouched});location.reload()}catch(e){$('ugo').disabled=false;$('ugo').textContent='업데이트';$('unote').textContent='업데이트하지 못했어요. 다시 눌러 주세요.'}};
+$('ugo').onclick=async()=>{$('ugo').disabled=true;$('ugo').textContent='바꾸는 중';try{const q=await fetch('/update',{method:'POST'});if(!q.ok)throw 0;if(dirty)sessionStorage['maple-draft']=JSON.stringify({v:Object.fromEntries(ids.map(k=>[k,$(k).value])),edit,dt:dateTouched,man});location.reload()}catch(e){$('ugo').disabled=false;$('ugo').textContent='업데이트';$('unote').textContent='업데이트하지 못했어요. 다시 눌러 주세요.'}};
 $('uchk').onclick=async()=>{$('uchk').disabled=true;$('umsg').textContent='확인하고 있어요.';try{const u=await offer(true);$('umsg').textContent=u.version?'새 버전이 있어요. 맨 위 업데이트 버튼을 눌러 주세요.':u.online?'최신 버전이에요.':'확인하지 못했어요. 인터넷 연결을 확인해 주세요.';if(u.version)$('upd').scrollIntoView({block:'center'})}catch(e){$('umsg').textContent='확인하지 못했어요.'}$('uchk').disabled=false};
 // 예전 실행 파일은 창을 좁게(560) 연다. 나란한 배치가 보이게 켤 때 한 번 넓힌다
 try{if(!sessionStorage['maple-wide']&&innerWidth>500&&innerWidth<620&&screen.availWidth>=1200)resizeTo(1180,Math.min(960,screen.availHeight));sessionStorage['maple-wide']=1}catch(e){}
@@ -394,12 +401,12 @@ rankStore.load().then(r=>{if(r&&r.url&&r.key){room=r;rshow();rankPush()}}).catch
 tabs($('per'),pers,()=>period,v=>period=v);
 let db=null;
 const fail=t=>{if(ready)return;$('empty').textContent=t;$('save').textContent='저장할 수 없음';say(t,1)};
-const start=async d=>{$('date').value=today();if(d&&d.v){const old=['date','sf','sm','sl','sx','ef','em','el','ex','h','mi','price','cost','memo'];ids.forEach(k=>$(k).value=(Array.isArray(d.v)?d.v[old.indexOf(k)]:d.v[k])||'');edit=d.edit;dateTouched=d.dt;dirty=true}live();draw();
+const start=async d=>{$('date').value=today();if(d&&d.v){const old=['date','sf','sm','sl','sx','ef','em','el','ex','h','mi','price','cost','memo'];ids.forEach(k=>$(k).value=(Array.isArray(d.v)?d.v[old.indexOf(k)]:d.v[k])||'');edit=d.edit;dateTouched=d.dt;man=!!d.man;dirty=true;mode()}live();draw();
  const timer=setTimeout(()=>fail('기록을 불러오지 못하고 있어요. 페이지를 새로 열어 주세요.'),10000);
  try{const [a,u]=await Promise.all([claude.use('db'),claude.use('user')]);const id=u&&await u.id();if(!a||!id)throw 0;db=a;col='data/users/'+id;
  db.collection(col).onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;clearTimeout(timer);const first=!ready;ready=true;rows=sort(s.docs.map(x=>x.data()));if(first)say('');if(!dirty)fresh();else{mode();live()}draw();rankPush()},()=>{clearTimeout(timer);fail('기록을 불러오지 못했어요. 프로그램을 껐다가 다시 켜 주세요.')})}
  catch(x){clearTimeout(timer);fail('이 브라우저에서는 기록을 저장할 수 없어요. 시크릿 모드라면 일반 창에서 열어 주세요.')}};
-const hot=self.claude&&claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>dirty?{v:Object.fromEntries(ids.map(k=>[k,$(k).value])),edit,dt:dateTouched}:{});
+const hot=self.claude&&claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>dirty?{v:Object.fromEntries(ids.map(k=>[k,$(k).value])),edit,dt:dateTouched,man}:{});
 if(hot&&hot.ready)hot.ready(start);else{let d={};try{d=JSON.parse(sessionStorage['maple-draft']||'{}');delete sessionStorage['maple-draft']}catch(e){}start(d)}
 }
 </script></body></html>
